@@ -1,5 +1,11 @@
-A MINHA MELHOR VERSÃO — 2027 · v2
+A MINHA MELHOR VERSÃO — 2027 · v3
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v3:
+- Novo visual vivo, ilustração original de boas-vindas, cartões coloridos e indicadores de progresso.
+- Pequenas animações e celebrações ao concluir tarefas; respeita a preferência do dispositivo por movimento reduzido.
+- Agenda física: plano diário com afirmação, três prioridades sugeridas, gesto para mim, palavra do dia, compromissos reais, perguntas de reflexão e dois pequenos hábitos (manhã e noite). Inclui texto copiável e sugestões de revisão ao domingo.
+- Mantém o calendário, as atividades e a estrutura de dados da v2. Ao instalar no mesmo endereço HTTPS e navegador, o armazenamento é o mesmo; num endereço diferente, exporta da v2 e importa nesta versão.
 
 COMO UTILIZAR:
 1. Extrai todos os ficheiros ZIP para a mesma pasta.
