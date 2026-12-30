@@ -132,3 +132,18 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 .englishWords{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-top:8px}.englishWords div{background:#fff;border:1px solid #d6e0ec;border-radius:9px;padding:8px;display:grid;gap:2px}.englishWords b{font-size:.92rem;color:#34577c}.englishWords span{font-size:.83rem;color:#536273}
 .translationSource{background:#f3f6fb;border:1px solid #d3deec;border-radius:13px;padding:14px;margin:12px 0}.translationSource small{font-weight:600;color:#34577c;letter-spacing:.045em;font-size:.76rem}.translationSource p{margin:8px 0;font-size:1.08rem;font-weight:600;line-height:1.55;color:#263a51}
 .translationAnswer{background:#eff6ed;border-left:4px solid #38735b;padding:12px 14px;border-radius:12px;margin:10px 0 0}.translationAnswer h4{font-size:1rem;margin:10px 0 5px;color:#285d48}.translationAnswer h4:first-child{margin-top:0}.translationAnswer p{line-height:1.55;margin:5px 0 10px}.translationAnswer small{line-height:1.4;display:block;margin-top:8px;color:#45614c}
+
+/* Circuitos do Jardim do Movimento */
+.workoutPanel{margin:14px 0;display:grid;gap:12px}
+.workoutSummary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #c5d8c6;background:#edf5eb;border-radius:13px;color:#24533b}
+.workoutSummary h3{margin:6px 0 0;font-size:1.04rem;line-height:1.35}.workoutSummary>b{flex-shrink:0;font-size:1.1rem}
+.workoutCategory{display:inline-block;font-size:.78rem;font-weight:650;color:#386b4d;padding:3px 7px;background:#dcebdd;border-radius:10px}
+.workoutStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.workoutStats>div{background:#f7f8f2;border:1px solid #e2e7db;border-radius:10px;display:grid;gap:5px;padding:9px 7px}.workoutStats small{font-size:.77rem;color:#596d5c}.workoutStats strong{font-size:.9rem;line-height:1.28;color:#30543d}
+.workoutWalk{padding:12px;border:1px solid #c5d8c6;border-radius:13px;background:#f1f8eb;color:#345a40}.workoutWalk p{margin:5px 0 0;font-size:.9rem;line-height:1.5}
+.workoutPanel .row h3{margin:0;color:#30543d}.workoutPanel .row{align-items:center;gap:8px}.workoutPanel>p{margin:0}.workoutStepCount{font-size:.83rem;color:#477453;white-space:nowrap;font-weight:650}
+.workoutExercises{display:grid;gap:10px}
+.exerciseTile{padding:13px;border:1px solid #d6e0d1;border-radius:13px;background:#fdfefb;transition:background .2s,border-color .2s}
+.exerciseTile.exerciseDone{background:#edf6e9;border-color:#94b992}
+.exerciseHeading{display:flex;align-items:flex-start;gap:9px}.exerciseHeading input{flex-shrink:0;margin-top:3px;width:21px;height:21px;accent-color:#35705d}.exerciseHeading small{display:block;color:#567260;font-size:.73rem;font-weight:650;line-height:1.3}.exerciseHeading h4{margin:5px 0;font-size:1rem;color:#30543d}
+.exerciseDose{display:inline-block;margin:7px 0;padding:5px 9px;background:#e6f0e2;border-radius:7px;color:#30543d;font-weight:650;font-size:.86rem}
+.exerciseTile p{margin:4px 0 0;line-height:1.55;font-size:.96rem}

@@ -6,7 +6,7 @@ const areas=[
 {id:'memory',realm:'Câmara dos enigmas',name:'Memória e raciocínio',icon:'🧩',desc:'Memorização, lógica e sudoku'},
 {id:'focus',realm:'Sala de concentração',name:'Concentração e disciplina',icon:'🎯',desc:'Atenção, prioridades e conclusão'},
 {id:'esteem',realm:'A magia que existe em mim',name:'Autoestima',icon:'♥',desc:'Afirmações, autovalorização e coragem'},
-{id:'movement',realm:'Jardim do movimento',name:'Movimento e bem-estar',icon:'🌿',desc:'Exercícios leves em casa e caminhadas'},
+{id:'movement',realm:'Jardim do movimento',name:'Movimento e bem-estar',icon:'🌿',desc:'Cardio, resistência, fortalecimento e caminhadas'},
 {id:'code',realm:'Laboratório de código',name:'Programação',icon:'⌘',desc:'C, Java, JS, PHP, SQL e HTML'},
 {id:'office',realm:'Arquivo encantado',name:'Backoffice',icon:'▤',desc:'Arquivo, processos, Excel e documentos'},
 {id:'crochet',realm:'Oficina de fios encantados',name:'Croché',icon:'🧶',desc:'Técnicas e pequenos projetos nos dias livres'}
@@ -103,31 +103,63 @@ function holidayName(k){return NATIONAL_HOLIDAYS[k]||''}
 function isWorkDay(k){return !holidayName(k)&&![0,6].includes(weekDay(k))}
 function weekdayNumber(k){let n=0;for(let i=0;i<dayIndex(k);i++)if(isWorkDay(addDate(START,i)))n++;return n}
 // Sessões introdutórias, sem impacto e com progressão facultativa.
+// Original low-impact circuits; the target time is a suggestion, not a requirement.
+const movementExercises = {
+ march:['Marcha no lugar','Cardio · pernas', 'De pé, levanta alternadamente os pés, com passos baixos, braços soltos e olhar em frente. Alternativa: senta-te e levanta um pé de cada vez.'],
+ side:['Passos laterais','Cardio · pernas e coordenação','Dá um passo pequeno para a direita, aproxima o outro pé e repete para a esquerda. Mantém os joelhos suaves; sem saltar. Sentada, aponta alternadamente o pé para cada lado.'],
+ heel:['Toques de calcanhar à frente','Cardio · pernas','Toca no chão à frente com um calcanhar, volta ao centro e alterna. Mantém o peso sobre a perna de apoio e os braços relaxados. Podes fazer sentada.'],
+ toe:['Toques de ponta do pé atrás','Cardio · pernas e equilíbrio','Junto a um apoio firme, toca com a ponta de um pé ligeiramente atrás e regressa; alterna sem inclinar o tronco. Sentada, toca à frente com cada pé.'],
+ knee:['Elevação baixa de joelhos','Cardio · ancas e pernas','Em passos alternados, eleva suavemente um joelho de cada vez sem ultrapassar uma altura confortável. Usa apoio se precisares; pode ser feito sentada.'],
+ jack:['Step jacks sem saltos','Cardio · corpo inteiro','Abre um pé de lado enquanto abres os braços até uma altura confortável; fecha e alterna o lado. Mantém sempre um pé no chão. Podes mover apenas os pés ou fazer sentada.'],
+ dance:['Passos ao ritmo','Cardio · coordenação','Escolhe música ao teu gosto. Dá dois passos para um lado e dois para o outro, ou marcha no lugar. Mantém o ritmo confortável, sem saltos ou mudanças bruscas.'],
+ punch:['Braços alternados e marcha','Cardio · braços e pernas','Enquanto marchas devagar, estende um braço à frente de cada vez até uma posição confortável, sem força, sem pesos nem fechar o punho com tensão. Alternativa: só marchar.'],
+ heelkick:['Calcanhar atrás alternado','Cardio · parte posterior da perna','De pé, dobra suavemente um joelho aproximando o calcanhar das nádegas, sem forçar nem arquear as costas; alterna. Apoia-te se precisares ou faz marcha sentada.'],
+ chair:['Sentar e levantar','Força · pernas e glúteos','Usa cadeira firme, sem rodas, junto à parede. Pés apoiados, inclina-te ligeiramente em frente, levanta-te devagar e senta-te com controlo. Usa os braços para apoio se precisares. Alternativa: estende as pernas sentada.'],
+ squat:['Mini-agachamento com apoio','Força · coxas e glúteos','Junto a uma cadeira estável, flete ligeiramente os joelhos e leva as ancas um pouco atrás, sem descer demasiado. Mantém joelhos alinhados com os pés. Regressa devagar. Podes usar sentar/levantar como alternativa.'],
+ calf:['Elevação de calcanhares','Resistência muscular · gémeos','Com os pés apoiados e perto de um suporte estável, eleva ambos os calcanhares devagar e baixa-os com controlo. Sentada, faz o mesmo com os pés no chão.'],
+ extend:['Extensão de perna sentada','Força · coxas','Senta-te direita com os pés apoiados, estende uma perna à frente até uma amplitude confortável, pausa brevemente e baixa sem forçar o joelho. Alterna.'],
+ sideleg:['Elevação lateral da perna','Força · ancas e glúteos','Apoia-te numa cadeira firme. Levanta uma perna ligeiramente para o lado, mantém o tronco direito e baixa com controlo. Repete do outro lado. Sentada, afasta o pé para o lado e regressa.'],
+ backleg:['Elevação de perna atrás','Força · glúteos e ancas','Junto a apoio firme, leva uma perna um pouco atrás sem dobrar o tronco nem arquear as costas. Regressa devagar e alterna. Se for desconfortável, faz extensão de perna sentada.'],
+ wall:['Flexão na parede','Força · peito, ombros e braços','Se mãos e pulsos estiverem confortáveis, pousa as palmas na parede à altura dos ombros. Pés próximos da parede, dobra os cotovelos suavemente e volta. Evita forçar dedos/pulsos. Alternativa sem carga nas mãos: aproximação das omoplatas.'],
+ curl:['Flexão de cotovelos sem pesos','Resistência · braços','Sentada ou de pé, mantém cotovelos junto ao corpo. Dobra-os e estende-os devagar, com mãos descontraídas. Não apertes os punhos. Não é necessário segurar objetos.'],
+ scapula:['Aproximação das omoplatas','Força postural · parte superior das costas','Senta-te ou permanece de pé com ombros baixos. Aproxima suavemente as omoplatas, mantém um instante enquanto respiras e relaxa. Não eleves os ombros.'],
+ raise:['Elevação frontal de braços','Resistência · ombros','Sentada ou de pé, eleva os braços à frente até à altura confortável (abaixo dos ombros, se necessário) e baixa devagar. Mantém o pescoço relaxado, mãos soltas e sem pesos.'],
+ core:['Ativação abdominal sentada','Fortalecimento · zona abdominal','Senta-te direita com os pés apoiados. Ao expirar, contrai suavemente o abdómen durante alguns segundos mantendo a respiração, sem encolher os ombros. Relaxa completamente entre repetições.'],
+ coremarch:['Marcha sentada com controlo','Fortalecimento · abdómen e ancas','Com os pés no chão e tronco direito, levanta um joelho um pouco, baixa devagar e alterna. Mantém a respiração natural sem inclinar as costas.'],
+ weight:['Transferência suave de peso','Equilíbrio e coordenação','Com os pés afastados e perto de apoio estável, passa suavemente o peso de um pé para o outro, mantendo ambos no chão. Sentada, passa alternadamente o apoio de um pé para o outro.'],
+ reach:['Alcance alternado sentado','Mobilidade · braços e tronco','Sentada com pés apoiados, estende um braço à frente numa amplitude cómoda, volta ao centro e alterna. Não forces o tronco; respira normalmente.'],
+ shoulders:['Mobilidade dos ombros','Recuperação · parte superior do corpo','Faz círculos pequenos dos ombros para trás e para a frente. Mantém a cabeça numa posição natural e a mandíbula relaxada.'],
+ ankle:['Mobilidade dos tornozelos','Recuperação · pés e gémeos','Sentada, eleva as pontas dos pés e depois os calcanhares, lentamente. Faz pequenos círculos com cada tornozelo se te for confortável.']
+};
+const movementCardioCircuits=[
+ ['march','side','heel','jack'],['knee','side','punch','heel'],['march','toe','jack','heelkick'],['dance','heel','side','knee'],['march','punch','toe','side'],['jack','heelkick','knee','dance']
+];
+const movementStrengthCircuits=[
+ ['chair','extend','calf','scapula'],['squat','sideleg','calf','wall'],['chair','backleg','extend','curl'],['squat','sideleg','calf','raise'],
+ ['wall','curl','backleg','core'],['scapula','raise','sideleg','coremarch'],['wall','scapula','chair','core'],['curl','raise','backleg','coremarch']
+];
 function movementPlan(k){
- const m=stage(k),day=weekDay(k),n=dayIndex(k),spring=k>='2027-03-21',reps=[5,6,6,7,8,8][m],mins=[5,7,8,10,12,12][m],walkMins=m===2?10:m===3?12:m===4?15:20;
- const warm='1. Começa por 1 minuto de marcha leve no lugar ou sentada, levantando alternadamente os pés.';
- const finish=' Faz pausas quando precisares. Podes terminar antes do tempo.';
- const chair='Usa uma cadeira firme, sem rodas, encostada à parede.';
- let title,body,duration=mins,walking=false;
- if(spring&&[2,5,6].includes(day)){
-  walking=true;duration=walkMins;title='Caminhada ao teu ritmo';
-  body='1. Se o tempo estiver agradável, calça sapatos confortáveis e escolhe um percurso plano, seguro e próximo de casa.\n2. Começa devagar durante 2 minutos. Depois caminha a uma velocidade que te permita conversar, até perfazer cerca de '+duration+' minutos, se estiveres confortável.\n3. Abranda no final. Se estiver chuva, vento, demasiado calor ou escuro, faz a alternativa dentro de casa: marcha no lugar ou sentada e pequenos percursos pela divisão; alterna 1 minuto de movimento e 30 segundos de pausa. Podes fazer menos tempo.'+finish;
+ const m=stage(k),day=weekDay(k),n=dayIndex(k),week=Math.floor(n/7),spring=k>='2027-03-21';
+ const reps=[5,6,7,8,8,10][m],workSec=[30,30,35,40,40,45][m],restSec=[30,30,30,30,25,25][m],rounds=[1,1,1,2,2,2][m],mins=[7,9,10,12,15,18][m],walkMins=m===2?10:m===3?12:m===4?15:20;
+ const warm='Começa por 1–2 minutos de marcha leve (de pé ou sentada) e movimentos suaves de ombros. Abranda no final da sessão.';
+ const finish=' O tempo é apenas uma referência. Faz pausas, reduz movimentos ou termina antes; não precisas de completar tudo.';
+ let title,body,category,target,duration=mins,walking=false,ids,mode;
+ if(day===0){
+  category='Recuperação';title='Domingo de recuperação ativa';duration=5;target='Mobilidade e descanso';mode='mobility';ids=['shoulders','ankle','reach'];
+  body='Hoje é um dia mais tranquilo. Faz apenas alguns movimentos suaves, de acordo com o teu conforto, ou opta por descansar. Não compenses sessões em falta.'+finish;
  }else if(day===1||day===4){
-  title=day===1?'Força suave · pernas e postura':'Força e estabilidade em casa';
-  body=warm+'\n2. '+chair+' Senta-te com os pés apoiados. Inclina-te ligeiramente para a frente, levanta-te devagar e volta a sentar-te com controlo. Repete '+reps+' vezes, ou menos se for preciso. Usa apoio se necessário.\n3. Sentada, estica uma perna à frente sem forçar o joelho; regressa à posição inicial. Faz '+reps+' de cada lado.\n4. Fica de pé junto à cadeira, se te sentires estável, e eleva e baixa os calcanhares '+reps+' vezes. Podes fazer o mesmo sentada. '+(m>=3?'Se estiveres muito confortável, podes repetir apenas uma sequência de exercícios.':'Uma sequência é suficiente.')+finish;
+  category=day===1?'Resistência muscular':'Fortalecimento / tonificação';title=day===1?'Resistência muscular · circuito de corpo inteiro':'Fortalecimento e tonificação · braços, ancas e core';target=day===1?'Pernas, glúteos, costas e parte superior':'Braços, postura, glúteos e zona abdominal';mode='strength';ids=movementStrengthCircuits[(day===1?0:4)+(week%4)];
+  body=warm+' Faz os exercícios abaixo com movimentos lentos e controlados. Descansa 30–60 segundos entre exercícios; respira normalmente durante o esforço. '+(rounds===1?'Uma ronda é suficiente.':'Começa por uma ronda; se já a toleras bem, podes repetir uma segunda após 1–2 minutos de descanso.')+finish;
  }else if(day===3){
-  title='Equilíbrio e coordenação';
-  body=warm+'\n2. Junto a uma parede ou apoio firme, faz 4 passos pequenos para um lado e 4 para o outro. Mantém o olhar em frente e os joelhos ligeiramente fletidos. Repete 2 vezes.\n3. Com os pés afastados à largura das ancas, transfere lentamente o peso de um pé para o outro '+reps+' vezes. Mantém os dois pés no chão. Alternativa sentada: estica alternadamente cada perna e pousa o pé.\n4. Termina com os pés apoiados, relaxando os ombros.'+finish;
- }else if(day===0){
-  duration=5;title='Domingo de recuperação';
-  body='Hoje é um dia mais tranquilo. Senta-te numa cadeira firme e faz 5 círculos lentos com os ombros para trás, 5 elevações alternadas dos calcanhares e 3 rotações pequenas do tronco para cada lado (sem torcer nem forçar). Se te apetecer, termina com 2 minutos de marcha muito leve, sentada ou de pé. Descansar também é uma escolha válida; não precisas de compensar nenhum desafio.';
- }else if(day===6){
-  title='Movimento com música · sem saltos';
-  body=warm+'\n2. Escolhe uma música de que gostas. Alterna passos pequenos para a direita e para a esquerda, ou marcha sentada. Mantém os movimentos suaves, sem saltos.\n3. A cada minuto, faz uma pausa de 20–30 segundos se precisares. Continua apenas enquanto te sentires confortável.\n4. Nos últimos instantes, abranda, senta-te e descansa.'+finish;
+  category='Mobilidade e core';title='Postura, equilíbrio e abdómen';target='Core, coordenação e mobilidade';mode='mobility';ids=week%2?['weight','coremarch','scapula','reach']:['core','weight','reach','ankle'];
+  body=warm+' Hoje escolhe uma intensidade leve, para recuperar das outras sessões. Mantém sempre um apoio disponível e faz uma ronda, sentada se preferires. Descansa entre os movimentos.'+finish;
  }else{
-  title=n===0?'Primeiro movimento do ano':'Marcha e passos leves em casa';
-  body=warm+'\n2. Num espaço desimpedido, dá passos curtos para a frente e para trás ou marcha sem sair do lugar. Se preferires, faz a marcha sentada.\n3. Alterna 1 minuto de movimento com uma pausa de 30 segundos, até ao tempo sugerido. Não precisas de levantar muito os pés.\n4. Durante o último minuto, abranda e termina com calma.'+finish;
+  category=day===5?'Cardio + resistência aeróbica':'Cardio de baixo impacto';title=n===0?'Primeiro movimento do ano · cardio':'Cardio em casa · circuito sem saltos';target='Coração, respiração e resistência';mode='cardio';ids=movementCardioCircuits[(week*3+(day===2?0:day===5?1:2))%movementCardioCircuits.length];
+  if(spring&&[2,5,6].includes(day)){walking=true;duration=walkMins;title='Caminhada ao teu ritmo ou circuito de cardio';}
+  body=warm+' Alterna os exercícios abaixo: '+workSec+' segundos por movimento, com '+restSec+' segundos de pausa (ou mais, se precisares). '+(rounds===1?'Faz uma ronda; se terminares antes, não precisas de preencher o tempo.':'Faz uma ronda e experimenta outra apenas se te sentires confortável. Descansa entre rondas.')+' Mantém uma intensidade que te permita conversar, sem ficar ofegante. '+(walking?'Se o tempo estiver agradável, em vez do circuito podes fazer uma caminhada de cerca de '+duration+' minutos num percurso plano e seguro, começando e terminando devagar. Se houver chuva, vento, calor excessivo ou escuro, o circuito é a tua alternativa dentro de casa. Não precisas de fazer ambos.':'Sem saltos nem corrida; podes fazer a versão sentada.')+finish;
  }
+ const steps=ids.map(id=>{let [name,muscles,how]=movementExercises[id],dose=mode==='cardio'?workSec+' s · pausa '+restSec+' s':mode==='strength'?reps+' repetições'+(['extend','sideleg','backleg','coremarch'].includes(id)?' por lado':''):id==='weight'||id==='coremarch'||id==='reach'? '5 por lado':'5 movimentos suaves';return{id,name,muscles,how,dose}});
+ const workout={category,target,mode,steps,rounds:mode==='mobility'?1:rounds,walking,walkMins:walking?walkMins:0,rest:mode==='strength'?'30–60 s':mode==='cardio'?restSec+' s':'Quando precisares',duration};
  const mobility=[
   ['Ombros e braços','Sentada ou de pé, relaxa os ombros. Faz 5 círculos lentos para trás e 5 para a frente. Depois, aproxima levemente as omoplatas 5 vezes. Sem elevar os braços acima do que for confortável.'],
   ['Tornozelos e pés','Senta-te com os pés no chão. Levanta os calcanhares e pousa-os 5 vezes; depois levanta as pontas dos pés 5 vezes. Faz 5 círculos pequenos com cada tornozelo, sem forçar.'],
@@ -137,7 +169,8 @@ function movementPlan(k){
   ['Voltar à calma','Abranda e senta-te, se preferires. Apoia os pés no chão, relaxa os ombros e respira normalmente. Faz 5 elevações suaves dos calcanhares. Descansa o tempo que precisares.'],
   ['Mobilidade suave do tronco','Sentada, pousa as mãos nas coxas. Vira o peito ligeiramente para a direita, mantendo as ancas quietas, e volta ao centro. Repete 3 vezes por lado, apenas numa amplitude confortável. Finaliza relaxando os ombros.']
  ][(n+Math.floor(n/7))%7];
- return{title: title+' · '+duration+' min',body,duration,walking,mobilityTitle:mobility[0]+' · 2 min',mobilityBody:mobility[1]+' Não forces nenhum movimento. Podes descansar antes de terminar.',agenda:walking?'Caminhada '+duration+' min ou marcha em casa':'Movimento em casa · '+duration+' min'};
+
+ return{title:title+' · '+duration+' min',body,duration,walking,workout,category,mobilityTitle:mobility[0]+' · 2 min',mobilityBody:mobility[1]+' Não forces nenhum movimento. Podes descansar antes de terminar.',agenda:walking?'Caminhada '+duration+' min ou cardio em casa':category+' · '+duration+' min em casa'};
 }
 function focusTasks(k,working=isWorkDay(k)){
  const n=dayIndex(k),m=stage(k);
@@ -166,7 +199,7 @@ function dateTasks(k,working=isWorkDay(k)){const n=dayIndex(k),m=stage(k),weeken
  task('esteem','affirm','Afirmação e mensagem do dia',affirmations[n%affirmations.length]+'\n\n'+motivations[(n*7+m)%motivations.length],{prompt:'Que parte desta afirmação consigo pôr em prática?' }),
  task('esteem','esteem','Desafio: '+topic[0],topic[1],{prompt:'A minha reflexão'}),
  task('esteem','courage','Pequeno ato de confiança',['Expressa uma preferência sem pedir desculpa por tê-la.','Faz uma escolha de roupa ou atividade de acordo com o teu gosto.','Identifica uma coisa que fizeste bem sem a minimizar.','Formula uma opinião num contexto seguro.','Faz um plano agradável para ti, sem depender de convite.','Se receberes uma opinião discordante, lembra-te de que não precisas de concordar.'][n%6],{prompt:'O que aconteceu e como me senti?'}),
- task('movement','move-main',movement.title,movement.body,{timer:movement.duration,prompt:'Registo opcional: o que fiz, minutos e como me senti?'}),
+ task('movement','move-main',movement.title,movement.body,{timer:movement.duration,workout:movement.workout,prompt:'Registo opcional: quantos minutos fiz, como me senti e o que adaptei?'}),
  task('movement','move-reset',movement.mobilityTitle,movement.mobilityBody,{timer:2,prompt:'Registo opcional: senti-me confortável?'})];
  if(!working){a.push(task('crochet','crochet',...crochet(k)));}else{a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
  if(m===0){
