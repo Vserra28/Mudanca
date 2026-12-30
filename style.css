@@ -123,3 +123,12 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 .movementGuide h3{margin:0 0 7px;font-size:1.04rem;color:#35705d}.movementGuide p{margin:0 0 8px;line-height:1.5}.movementGuide details{font-size:.92rem;margin:4px 0 0}.movementGuide details p{margin:8px 0 0}
 .theme-movement .taskBody{white-space:pre-line;line-height:1.65}
 .linkedCrochet{display:grid;gap:10px}.linkedCrochet .btn{justify-self:start;white-space:normal;text-align:left}
+
+/* Galeria das Línguas */
+.theme-english{--accent:#34577c;--tint:#e7eef6;--edge:#bfcee2}
+.englishGuide{padding:16px;border:1px solid #bfcee2;border-left:4px solid #34577c;border-radius:17px;background:#f0f5fb;color:#243b52;margin:12px 0}
+.englishTop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.81rem;font-weight:600;color:#34577c}
+.englishGuide h3{margin:8px 0;color:#34577c}.englishGuide p{margin:8px 0 12px;line-height:1.55}.englishVocabulary{border-top:1px solid #bfcee2;padding-top:10px}
+.englishWords{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-top:8px}.englishWords div{background:#fff;border:1px solid #d6e0ec;border-radius:9px;padding:8px;display:grid;gap:2px}.englishWords b{font-size:.92rem;color:#34577c}.englishWords span{font-size:.83rem;color:#536273}
+.translationSource{background:#f3f6fb;border:1px solid #d3deec;border-radius:13px;padding:14px;margin:12px 0}.translationSource small{font-weight:600;color:#34577c;letter-spacing:.045em;font-size:.76rem}.translationSource p{margin:8px 0;font-size:1.08rem;font-weight:600;line-height:1.55;color:#263a51}
+.translationAnswer{background:#eff6ed;border-left:4px solid #38735b;padding:12px 14px;border-radius:12px;margin:10px 0 0}.translationAnswer h4{font-size:1rem;margin:10px 0 5px;color:#285d48}.translationAnswer h4:first-child{margin-top:0}.translationAnswer p{line-height:1.55;margin:5px 0 10px}.translationAnswer small{line-height:1.4;display:block;margin-top:8px;color:#45614c}

@@ -2,6 +2,7 @@
 const START='2027-01-01', END='2027-06-30', DAYS=181;
 const areas=[
 {id:'knowledge',realm:'Biblioteca encantada',name:'Inteligência e conhecimento',icon:'📚',desc:'Leitura, curiosidade e expressão'},
+{id:'english',realm:'Galeria das línguas',name:'Inglês',icon:'🇬🇧',desc:'Traduções, vocabulário e gramática'},
 {id:'memory',realm:'Câmara dos enigmas',name:'Memória e raciocínio',icon:'🧩',desc:'Memorização, lógica e sudoku'},
 {id:'focus',realm:'Sala de concentração',name:'Concentração e disciplina',icon:'🎯',desc:'Atenção, prioridades e conclusão'},
 {id:'esteem',realm:'A magia que existe em mim',name:'Autoestima',icon:'♥',desc:'Afirmações, autovalorização e coragem'},
@@ -161,6 +162,7 @@ function dateTasks(k,working=isWorkDay(k)){const n=dayIndex(k),m=stage(k),weeken
  task('memory','logic','Raciocínio sem internet','Resolve antes de consultar a solução.',logic(n,m,r)),
  task('memory','puzzle',n%3===0?'Sudoku 4×4':n%3===1?'Palavras cruzadas':'Enigma de vocabulário',n%3===0?'Completa o sudoku 4×4: cada linha, coluna e bloco 2×2 deve conter os números de 1 a 4 sem repetição.':n%3===1?'Resolve as duas pistas: as palavras encontram-se numa letra em comum.':'Descobre a palavra através da pista.',n%3===0?{sudoku:sudoku(n,m)}:n%3===1?{crossword:crossword(n)}:wordPuzzle(n)),
  ...focusTasks(k,working),
+ ...englishTasks(k),
  task('esteem','affirm','Afirmação e mensagem do dia',affirmations[n%affirmations.length]+'\n\n'+motivations[(n*7+m)%motivations.length],{prompt:'Que parte desta afirmação consigo pôr em prática?' }),
  task('esteem','esteem','Desafio: '+topic[0],topic[1],{prompt:'A minha reflexão'}),
  task('esteem','courage','Pequeno ato de confiança',['Expressa uma preferência sem pedir desculpa por tê-la.','Faz uma escolha de roupa ou atividade de acordo com o teu gosto.','Identifica uma coisa que fizeste bem sem a minimizar.','Formula uma opinião num contexto seguro.','Faz um plano agradável para ti, sem depender de convite.','Se receberes uma opinião discordante, lembra-te de que não precisas de concordar.'][n%6],{prompt:'O que aconteceu e como me senti?'}),

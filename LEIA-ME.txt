@@ -1,5 +1,11 @@
-A MINHA MELHOR VERSÃO — 2027 · v16
+A MINHA MELHOR VERSÃO — 2027 · v17
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v17:
+- Nova área diária: Galeria das Línguas — Inglês. 181 dias de prática em 26 unidades, 362 traduções distintas (inglês → português de Portugal e português → inglês), com gramática, vocabulário de apoio e respostas-modelo explicadas.
+- Progressão de dificuldade aproximada: A1, A2, B1, B2 e introdução a estruturas avançadas C1. Inclui rotina pessoal, leitura, croché, e-mails, arquivo, documentos, processos e argumentação. As traduções alternativas corretas são possíveis; a comparação não é uma avaliação automática e os níveis não certificam fluência.
+- Botão de leitura das frases em inglês (voz do navegador/dispositivo, quando disponível). O português → inglês só apresenta a resposta em inglês e permite ouvi-la depois de abrir a solução.
+- A agenda e o horário sugerem 5–10 minutos de inglês. A Evolução recebe um novo campo e a conquista Entre duas línguas. Todo o conteúdo anterior, os registos, feriados e o desbloqueio mantêm-se.
 
 NOVIDADES v16:
 - Croché disponível em todos os dias livres: fins de semana, feriados e folgas/férias escolhidas na Agenda. Programação e backoffice estão disponíveis nos dias classificados como trabalho. As tarefas e estatísticas acompanham a classificação individual.
@@ -86,7 +92,7 @@ COMO UTILIZAR:
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
 CONTEÚDO:
-- 8 áreas; por omissão, 125 dias de trabalho com programação/backoffice e 56 dias livres com croché (52 de fim de semana e 4 feriados em dias úteis). O tipo de dia personalizado na Agenda ajusta as atividades. As áreas pessoais e intelectuais são diárias.
+- 9 áreas; por omissão, 125 dias de trabalho com programação/backoffice e 56 dias livres com croché (52 de fim de semana e 4 feriados em dias úteis). O tipo de dia personalizado na Agenda ajusta as atividades. As áreas pessoais e intelectuais são diárias.
 - Planos gerados localmente através de bancos de conteúdo, 31 textos originais curtos, questões e temas que se retomam com novas abordagens, exercícios numéricos, 61 sudokus 4×4, 60 minipalavras cruzadas e 60 enigmas de vocabulário.
 - Exercícios de programação em C, Java, JavaScript, PHP, SQL, HTML; 3 níveis com modelos explicados e variação de cenários/dados. Editor de apontamentos, sem compilador ou correção automática de código. Soluções apresentadas com raciocínio, sintaxe, testes esperados e erros comuns.
 - Casos de backoffice fictícios. Adapta às regras da empresa e não insiras informação profissional confidencial.
