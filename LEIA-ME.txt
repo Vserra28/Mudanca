@@ -1,14 +1,17 @@
-A MINHA MELHOR VERSÃO — 2027 · v5
+A MINHA MELHOR VERSÃO — 2027 · v6
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v5:
+NOVIDADES v6:
+- A agenda física de 1 de janeiro pode ser preparada antecipadamente: ler, copiar e personalizar compromissos, prioridades e gesto pessoal. As alterações ficam no registo do dia 1 quando este abrir. As reflexões, hábitos, desafios e todos os outros dias continuam fechados até às respetivas datas.
+
+NOVIDADES v5 (mantidas):
 - Ponto de partida com cinco respostas propostas a partir do que a Vanessa já partilhou. Pode corrigir e confirmar o registo antes do início, sem atribuição automática de notas. Respostas guardadas anteriormente são preservadas; se houver campos vazios, pode usar o botão para os preencher.
 - Revisão das cinco perguntas pessoais no último dia de cada mês, mais um exemplo concreto de mudança. A comparação por mês mantém o registo de início intacto e pode ser copiada para partilhar voluntariamente no chat.
 - Esta edição contém as propostas pessoais no próprio ficheiro. Não publicar os ficheiros num alojamento público se pretender manter o conteúdo privado. Usar localmente ou em alojamento privado.
 
 NOVIDADES v4 (mantidas):
 - Novo clube de leitura em janeiro: O que deixei escrito, suspense psicológico original, 31 capítulos (um por data), resumo, 3 perguntas e 2 palavras de vocabulário por capítulo. De fevereiro a junho mantêm-se as atividades de conhecimento da v3 até serem acrescentados novos livros.
-- Bloqueio de datas futuras no calendário e navegação. O conteúdo é desbloqueado pela data local do dispositivo. Antes de 1 de janeiro, os desafios e a agenda diária estão fechados; o ponto de partida está disponível. O bloqueio é local, não proteção de servidor.
+- Bloqueio de datas futuras no calendário e navegação. O conteúdo é desbloqueado pela data local do dispositivo. Antes de 1 de janeiro, os desafios e os registos de reflexão estão fechados; o ponto de partida e a preparação do plano da agenda física de 1 de janeiro estão disponíveis. O bloqueio é local, não proteção de servidor.
 - Novo visual vivo, ilustração original de boas-vindas, cartões coloridos e indicadores de progresso.
 - Pequenas animações e celebrações ao concluir tarefas; respeita a preferência do dispositivo por movimento reduzido.
 - Agenda física: plano diário com afirmação, três prioridades sugeridas, gesto para mim, palavra do dia, compromissos reais, perguntas de reflexão e dois pequenos hábitos (manhã e noite). Inclui texto copiável e sugestões de revisão ao domingo.
@@ -18,7 +21,7 @@ COMO UTILIZAR:
 1. Extrai todos os ficheiros ZIP para a mesma pasta.
 2. Abre index.html num navegador que permita ficheiros locais e JavaScript.
 3. Para instalar como PWA, publica todos os ficheiros num alojamento HTTPS privado (esta edição contém respostas pessoais). Abre o endereço no Chrome e procura "Adicionar ao ecrã principal" ou "Instalar aplicação".
-4. Antes de janeiro, os desafios estão fechados. O ponto de partida já apresenta respostas sugeridas; podem ser corrigidas e confirmadas desde já.
+4. Antes de janeiro, os desafios estão fechados. O ponto de partida já apresenta respostas sugeridas; podem ser corrigidas e confirmadas desde já. Acede também a Agenda para preparar o dia 1 de janeiro.
 5. Registos, código e reflexões são guardados no navegador; exporta cópias JSON em Mais > Exportar registos. A importação substitui os dados atuais após confirmação. Se usares outro endereço ou outro dispositivo, importa a cópia.
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
