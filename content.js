@@ -122,6 +122,14 @@ function dateTasks(k){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(week
  task('emotion','emotion',em[0],em[1],{prompt:'A minha reflexão'}),
  task('emotion','wellbeing','Um momento para mim',['Descansa alguns minutos sem te cobrares produtividade.','Reserva tempo para algo criativo.','Combina um momento de ligação saudável com alguém, se te apetecer.','Faz uma pausa e repara no que te rodeia.','Organiza um pequeno espaço que usas frequentemente.','Escolhe uma atividade agradável que não exija aprovação.'][n%6],{prompt:'O que fiz por mim?'})];
  if(weekend){a.push(task('crochet','crochet',...crochet(k)));}else{a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
+ if(m===0){
+   const ch=JAN_BOOK.chapters[n];
+   if(ch){
+     a[0]=task('knowledge','read','Capítulo '+(n+1)+' · '+ch.title,'Lê o capítulo com atenção. Depois, sem voltar imediatamente ao texto, escreve o teu resumo.',{book:{title:JAN_BOOK.title,number:n+1,total:JAN_BOOK.chapters.length,chapter:ch}});
+     a[1]=task('knowledge','word','Vocabulário do capítulo','Explica pelas tuas palavras o significado dos dois termos e cria uma frase com cada um.',{bookWords:ch.words,prompt:'A minha definição e frases'});
+     a[2]=task('knowledge','explore','Compreensão e interpretação','Responde primeiro sem consultar o capítulo. Compara depois com as respostas de referência.',{bookQuiz:ch.questions});
+   }
+ }
  return a;
 }
 function logic(n,m,r){let a=3+Math.floor(r()*12)+m*3,b=3+Math.floor(r()*9),c=2+Math.floor(r()*7);switch(n%5){

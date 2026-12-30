@@ -1,7 +1,9 @@
-A MINHA MELHOR VERSÃO — 2027 · v3
+A MINHA MELHOR VERSÃO — 2027 · v4
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v3:
+NOVIDADES v4:
+- Novo clube de leitura em janeiro: O que deixei escrito, suspense psicológico original, 31 capítulos (um por data), resumo, 3 perguntas e 2 palavras de vocabulário por capítulo. De fevereiro a junho mantêm-se as atividades de conhecimento da v3 até serem acrescentados novos livros.
+- Bloqueio de datas futuras no calendário e navegação. O conteúdo é desbloqueado pela data local do dispositivo. Antes de 1 de janeiro, os desafios e a agenda diária estão fechados; o ponto de partida está disponível. O bloqueio é local, não proteção de servidor.
 - Novo visual vivo, ilustração original de boas-vindas, cartões coloridos e indicadores de progresso.
 - Pequenas animações e celebrações ao concluir tarefas; respeita a preferência do dispositivo por movimento reduzido.
 - Agenda física: plano diário com afirmação, três prioridades sugeridas, gesto para mim, palavra do dia, compromissos reais, perguntas de reflexão e dois pequenos hábitos (manhã e noite). Inclui texto copiável e sugestões de revisão ao domingo.
@@ -11,7 +13,7 @@ COMO UTILIZAR:
 1. Extrai todos os ficheiros ZIP para a mesma pasta.
 2. Abre index.html num navegador que permita ficheiros locais e JavaScript.
 3. Para instalar como PWA, publica todos os ficheiros num alojamento HTTPS (por exemplo, GitHub Pages). Abre o endereço no Chrome e procura "Adicionar ao ecrã principal" ou "Instalar aplicação".
-4. Antes de janeiro podes visualizar os desafios; os testes de datas futuras não são guardados no progresso. O ponto de partida pode ser preenchido desde já.
+4. Antes de janeiro, os desafios estão fechados. O ponto de partida pode ser preenchido desde já.
 5. Registos, código e reflexões são guardados no navegador; exporta cópias JSON em Mais > Exportar registos. A importação substitui os dados atuais após confirmação. Se usares outro endereço ou outro dispositivo, importa a cópia.
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
