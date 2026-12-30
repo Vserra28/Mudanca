@@ -1,7 +1,19 @@
-A MINHA MELHOR VERSÃO — 2027 · v9
+A MINHA MELHOR VERSÃO — 2027 · v11
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v9:
+NOVIDADES v11:
+- Rotina de segunda a sexta-feira atualizada: trabalho 08h30–17h30, almoço provável 13h30–14h30 (por confirmar), chegada a casa prevista entre 18h00 e 18h30, estudo sugerido 20h00–20h40 e reflexão 21h30.
+- Nas Definições, podes alterar os horários habituais e confirmar a pausa de almoço quando a souberes. Os horários são sugestões; os dias com horários personalizados na Agenda conservam as suas escolhas. Um turno de trabalho diferente não assume o horário habitual de almoço ou de chegada.
+- Mantém o espaço para descanso, compromissos e vida pessoal; a pausa de almoço não é um bloco obrigatório de desafios. Os horários podem ser copiados para a agenda física.
+- Os horários habituais editados são guardados no mesmo armazenamento e incluídos nas cópias JSON; cópias antigas continuam compatíveis.
+
+NOVIDADES v10 (mantidas):
+- Horário habitual de trabalho: segunda a sexta-feira, 08h30–17h30. A agenda e o painel de hoje apresentam o horário e uma rotina pessoal flexível, com leitura, bloco de concentração e reflexão. O descanso e as deslocações têm espaço no plano.
+- No primeiro dia (1 de janeiro, Ano Novo), o trabalho fica por confirmar; os fins de semana são, por padrão, dias livres. É possível assinalar, por data, trabalho habitual, dia livre/feriado/férias ou horário de trabalho diferente. Os restantes feriados não são automaticamente tratados como folga.
+- Pausa de almoço, hora de estudo e reflexão são personalizáveis por dia, sem presumir o horário de almoço ou o tempo de deslocação. As sugestões de horas da noite não são alarmes nem compromissos fixos.
+- Copia apenas o horário ou o plano completo para a agenda física; os registos são preservados na cópia de segurança. Mantém todas as atividades e os bloqueios da versão anterior.
+
+NOVIDADES v9 (mantidas):
 - Visual original de biblioteca encantada: verde profundo, dourado, pergaminhos, ilustração original de biblioteca, ícone de livro e estrela e salas temáticas. Os nomes funcionais das áreas mantêm-se.
 - 13 níveis, 9 conquistas e 10 XP por desafio concluído (sem duplicar o desafio de programação ao mudar de linguagem). Os XP são calculados a partir dos registos reais, sem alteração da estrutura de dados, e não medem autoestima ou valor pessoal. Um desafio desmarcado deixa de contar; não há penalização por dias em pausa.
 - Frase de abertura original para a agenda de 1 de janeiro, além das frases e leituras já existentes. Mantém o bloqueio de dias futuros, a preparação da agenda e a navegação da v8.
