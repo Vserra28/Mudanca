@@ -1,0 +1,20 @@
+A MINHA MELHOR VERSÃO — 2027 · v2
+Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+COMO UTILIZAR:
+1. Extrai todos os ficheiros ZIP para a mesma pasta.
+2. Abre index.html num navegador que permita ficheiros locais e JavaScript.
+3. Para instalar como PWA, publica todos os ficheiros num alojamento HTTPS (por exemplo, GitHub Pages). Abre o endereço no Chrome e procura "Adicionar ao ecrã principal" ou "Instalar aplicação".
+4. Antes de janeiro podes visualizar os desafios; os testes de datas futuras não são guardados no progresso. O ponto de partida pode ser preenchido desde já.
+5. Registos, código e reflexões são guardados no navegador; exporta cópias JSON em Mais > Exportar registos. A importação substitui os dados atuais após confirmação. Se usares outro endereço ou outro dispositivo, importa a cópia.
+6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
+
+CONTEÚDO:
+- 8 áreas; 129 dias úteis com programação/backoffice, 52 dias de fim de semana com croché. As áreas pessoais e intelectuais são diárias.
+- Planos gerados localmente através de bancos de conteúdo, 31 textos originais curtos, questões e temas que se retomam com novas abordagens, exercícios numéricos, 61 sudokus 4×4, 60 minipalavras cruzadas e 60 enigmas de vocabulário.
+- Exercícios de programação em C, Java, JavaScript, PHP, SQL, HTML; 3 níveis com modelos explicados e variação de cenários/dados. Editor de apontamentos, sem compilador ou correção automática de código. Soluções apresentadas com raciocínio, sintaxe, testes esperados e erros comuns.
+- Casos de backoffice fictícios. Adapta às regras da empresa e não insiras informação profissional confidencial.
+- Avaliações são autorrelatos, não testes de inteligência ou clínicos.
+
+PRIVACIDADE:
+Não há servidor de dados ou sincronização. Os registos locais não são cifrados pela aplicação; protege o dispositivo e as cópias de segurança. Se o navegador bloquear localStorage, usa um alojamento HTTPS e exporta periodicamente.
