@@ -1,7 +1,13 @@
-A MINHA MELHOR VERSÃO — 2027 · v6
+A MINHA MELHOR VERSÃO — 2027 · v7
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v6:
+NOVIDADES v7:
+- Agenda física com dois espaços: organização (compromissos, prazos, prioridades) e palavras para guardar (afirmação, 181 frases originais diferentes e passagem da leitura diária com indicação da origem).
+- Em janeiro, a passagem é um excerto literal do capítulo original correspondente. A partir de fevereiro, é um excerto do texto de aprendizagem do dia; os textos e algumas passagens podem repetir-se, como na versão anterior.
+- Campos opcionais para guardar outras citações ou passagens, a respetiva origem e uma reflexão pessoal. Possibilidade de copiar apenas as frases e a passagem ou o plano completo.
+- Preparação antecipada de 1 de janeiro inclui uma passagem breve, sem desbloquear o capítulo completo nem os desafios. O resto mantém-se fechado até à data.
+
+NOVIDADES v6 (mantidas):
 - A agenda física de 1 de janeiro pode ser preparada antecipadamente: ler, copiar e personalizar compromissos, prioridades e gesto pessoal. As alterações ficam no registo do dia 1 quando este abrir. As reflexões, hábitos, desafios e todos os outros dias continuam fechados até às respetivas datas.
 
 NOVIDADES v5 (mantidas):
