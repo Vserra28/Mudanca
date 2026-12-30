@@ -1,7 +1,13 @@
-A MINHA MELHOR VERSÃO — 2027 · v7
+A MINHA MELHOR VERSÃO — 2027 · v8
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v7:
+NOVIDADES v8:
+- Atualizar/recarregar mantém a secção, o dia selecionado, a área de desafios, a língua de programação e a posição no ecrã, quando o navegador suporta a persistência da sessão.
+- A navegação tem histórico interno: seta Voltar, botão de retrocesso do navegador e gesto horizontal no conteúdo da APP. Puxar para baixo no topo recarrega a mesma página. Os gestos sobre campos de texto/controlos não são intercetados.
+- A APP procura ficar na primeira página quando já não existe histórico. Os gestos reservados ao sistema Android ou ao navegador não podem ser garantidamente intercetados por uma aplicação web; a seta interna é a alternativa.
+- Os registos e os bloqueios de datas são preservados. Os temporizadores em execução continuam a ser sessões temporárias, tal como antes.
+
+NOVIDADES v7 (mantidas):
 - Agenda física com dois espaços: organização (compromissos, prazos, prioridades) e palavras para guardar (afirmação, 181 frases originais diferentes e passagem da leitura diária com indicação da origem).
 - Em janeiro, a passagem é um excerto literal do capítulo original correspondente. A partir de fevereiro, é um excerto do texto de aprendizagem do dia; os textos e algumas passagens podem repetir-se, como na versão anterior.
 - Campos opcionais para guardar outras citações ou passagens, a respetiva origem e uma reflexão pessoal. Possibilidade de copiar apenas as frases e a passagem ou o plano completo.

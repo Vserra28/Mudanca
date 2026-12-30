@@ -56,3 +56,10 @@ nav button{width:19%;border:0;background:transparent;color:#806c88;font-size:11p
 @media(max-width:540px){.compareGrid{grid-template-columns:1fr}.baselineCard textarea{min-height:160px}.baselineCard .btn,.compareCard .btn{width:100%}}
 .agendaPrepNotice{margin:10px 0 16px;border:1px solid #e8cdea;border-left:5px solid #b17bc9;border-radius:16px;background:linear-gradient(130deg,#faeafa,#fff7ed);padding:14px 16px;color:#614275;line-height:1.55}.agendaPrepNotice b{font-size:14px}.agendaPrepNotice p{margin:5px 0 0;font-size:13px}.firstAgendaCta{margin-top:8px;max-width:100%;text-align:left}.plannerCustom{white-space:pre-wrap;overflow-wrap:anywhere} 
 .inspirationSection{background:linear-gradient(145deg,#fff3ef,#fffefa);border:1px solid #f1ddd5;border-radius:15px;padding:14px 13px!important;margin:12px 0}.inspirationTag{background:#fbe2db!important;color:#915443!important}.inspirationSection h3{margin-top:16px}.quoteNote,.passageNote{border-radius:11px;padding:11px 12px;background:#fff8f4;border-left:3px solid #d88d84}.passageNote{background:#f6f0fb;border-left-color:#ac8ac5}.quoteNote p,.passageNote p{font-family:Georgia,serif;font-size:16px;line-height:1.55;margin:0 0 7px;color:#543d58}.quoteNote small,.passageNote small{display:block;color:#786579;font-size:11px}.inspirationSection .btn{width:100%;margin-top:9px}.inspirationFields summary{font-weight:750;color:#704b8f;cursor:pointer}.inspirationFields .btn{margin-bottom:7px}.inspirationFields small{display:block}
+/* Avoid competing browser overscroll where supported; gestures are handled by the app. */
+html{scroll-behavior:auto;overscroll-behavior-x:contain;overscroll-behavior-y:contain}
+body{overscroll-behavior-x:contain;overscroll-behavior-y:contain}
+header .brand{flex:1}
+.backTop{font-size:30px;font-weight:600;line-height:1;width:40px;height:43px;display:grid;place-items:center}
+.backTop:disabled{opacity:.42}
+@media(max-width:520px){header{gap:7px}.backTop{width:32px;height:37px;font-size:26px}.brand{gap:7px}.brand h1{font-size:clamp(14px,3.8vw,20px)}.brand small{font-size:11px}}

@@ -41,11 +41,67 @@ function taskKey(t){return t.program?'code-'+t.program.lang:t.id}
 function allDays(){return Object.entries(data.days).filter(([k,d])=>validDay(k)&&k<=localDate()&&hasEntry(d))}
 function countDone(d,k){if(!d)return 0;let ts=dateTasks(k);return ts.filter(t=>t.program?LANGS.some(l=>d.done?.['code-'+l]):d.done?.[t.id]).length}
 function countCurrent(){return countDone(record(),selected)}
-function selectDay(k){if(!validDay(k))return;if(k>localDate()){toast('Esse dia ainda está fechado. Volta na data indicada.');return}selected=k;selectedLang=null;calendarMonth=k.slice(0,7);if(!tasks().some(t=>t.area===currentArea))currentArea='knowledge';render()}
-function go(p,a){page=p;if(a)currentArea=a;render();window.scrollTo(0,0)}
+function selectDay(k){if(!validDay(k))return;if(k>localDate()){toast('Esse dia ainda está fechado. Volta na data indicada.');return}if(k===selected)return;navigateView(()=>{selected=k;selectedLang=null;calendarMonth=k.slice(0,7);if(!tasks().some(t=>t.area===currentArea))currentArea='knowledge'})}
+function go(p,a){if(!PAGES.includes(p))return;if(page===p&&(!a||a===currentArea)){render();return}navigateView(()=>{page=p;if(a)currentArea=a})}
+function selectArea(a){if(a===currentArea||!tasks().some(t=>t.area===a))return;navigateView(()=>{currentArea=a})}
+const PAGES=['home','train','journal','progress','settings'],NAV_KEY='melhorVersao2027.nav.v1',NAV_MARK='melhorVersao2027-nav';
+let navReady=false,navBusy=false,navDepth=0,navId='',navHistory=false,navTrail=[],navScrollTimer=0,backPending=false;
+function navToken(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function readNav(){try{return JSON.parse(sessionStorage.getItem(NAV_KEY)||'null')}catch{return null}}
+function detailsState(){return Array.from(document.querySelectorAll('#main details')).map((el,i)=>el.open?i:-1).filter(i=>i>=0)}
+function snapshot(y=window.scrollY||0){return{page,selected,currentArea,selectedLang,calendarMonth,comparisonMonth,scroll:Math.max(0,Number(y)||0),details:detailsState(),largeText:!!$('bookReader')?.classList?.contains?.('largeText')}}
+function applySnapshot(v){
+ if(!v||typeof v!=='object')return;
+ page=PAGES.includes(v.page)?v.page:'home';
+ let last=latestUnlocked();selected=validDay(v.selected)&&last&&v.selected<=last?v.selected:last||START;
+ currentArea=areas.some(a=>a.id===v.currentArea)&&dateTasks(selected).some(t=>t.area===v.currentArea)?v.currentArea:'knowledge';
+ selectedLang=LANGS.includes(v.selectedLang)?v.selectedLang:null;
+ calendarMonth=typeof v.calendarMonth==='string'&&/^2027-0[1-6]$/.test(v.calendarMonth)&&v.calendarMonth<=(last||START).slice(0,7)?v.calendarMonth:selected.slice(0,7);
+ comparisonMonth=typeof v.comparisonMonth==='string'?v.comparisonMonth:null;
+}
+function applyDisplay(v){if(!v)return;let opened=Array.isArray(v.details)?v.details:[];document.querySelectorAll('#main details').forEach((el,i)=>el.open=opened.includes(i));if(v.largeText){let r=$('bookReader');if(r){r.classList.add('largeText');let b=r.querySelector?.('[data-action="font"]');if(b)b.textContent='Aa · Maior'}}}
+function historyValid(v){return v?.app===NAV_MARK&&!v.guard&&Number.isInteger(v.depth)&&v.depth>=0&&typeof v.id==='string'&&v.view&&typeof v.view==='object'}
+function saveNav(y){if(!navReady||navBusy)return;let frame={app:NAV_MARK,depth:navDepth,id:navId,view:snapshot(y)};try{sessionStorage.setItem(NAV_KEY,JSON.stringify(frame))}catch{}if(navHistory)try{history.replaceState(frame,'')}catch{}}
+function writeNav(){let frame={app:NAV_MARK,depth:navDepth,id:navId,view:snapshot(0)};if(navHistory)try{history.pushState(frame,'')}catch{navHistory=false}return frame}
+function backButton(){let b=$('backTop');if(b)b.disabled=navDepth===0}
+function scrollInstant(y){window.scrollTo(0,Math.max(0,Number(y)||0))}
+function showView(v){navBusy=true;applySnapshot(v);render();applyDisplay(v);scrollInstant(v?.scroll);navBusy=false;backButton();saveNav(v?.scroll)}
+function navigateView(change){
+ if(!navReady){change();render();return}
+ clearTimeout(navScrollTimer);saveNav();let old=snapshot();change();
+ navTrail.push(old);navDepth++;navId=navToken();navBusy=true;render();scrollInstant(0);navBusy=false;writeNav();backButton();saveNav(0);
+}
+function goBack(){if(navDepth<=0){toast('Estás na primeira página deste percurso.');return}if(backPending)return;clearTimeout(navScrollTimer);saveNav();if(navHistory){backPending=true;try{history.back();setTimeout(()=>backPending=false,700);return}catch{backPending=false;navHistory=false}}let prev=navTrail.pop();if(prev){navDepth=Math.max(0,navDepth-1);navId=navToken();showView(prev)}else{navDepth=0;backButton();saveNav()}}
+function onAppPop(e){backPending=false;clearTimeout(navScrollTimer);let state=e.state;
+ if(historyValid(state)){if(state.depth<navDepth)navTrail.splice(state.depth);navDepth=state.depth;navId=state.id;showView(state.view);return}
+ if(state?.app===NAV_MARK&&state.guard){navDepth=0;navId=navToken();navTrail=[];writeNav();backButton();saveNav();toast('Já estás na primeira página da aplicação.');}
+}
+function refreshView(){clearTimeout(navScrollTimer);saveNav();if(typeof location.reload==='function')location.reload();else render()}
+function startNavigation(){
+ let stored=readNav(),state=null;try{navHistory=typeof history!=='undefined'&&typeof history.pushState==='function';if(navHistory){history.scrollRestoration='manual';state=history.state}}catch{navHistory=false}
+ let chosen=historyValid(state)?(historyValid(stored)&&stored.id===state.id?stored:state):historyValid(stored)?stored:null;
+ if(chosen)applySnapshot(chosen.view);navId=navToken();
+ if(historyValid(state)){navDepth=state.depth;navId=state.id}
+ else if(navHistory){try{history.replaceState({app:NAV_MARK,guard:true},'');history.pushState({app:NAV_MARK,depth:0,id:navId,view:chosen?.view||snapshot(0)},'')}catch{navHistory=false}}
+ navReady=true;showView(chosen?.view||snapshot(0));
+ window.addEventListener('popstate',onAppPop);
+ window.addEventListener('scroll',()=>{if(navBusy)return;clearTimeout(navScrollTimer);navScrollTimer=setTimeout(()=>saveNav(),100)},{passive:true});
+ window.addEventListener('pagehide',()=>{clearTimeout(navScrollTimer);saveNav()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNav()});
+ document.addEventListener('toggle',()=>{if(!navBusy)saveNav()},true);
+ installNavigationGestures();
+}
+function installNavigationGestures(){
+ let g=null;
+ function excluded(el){if(!el?.closest)return true;if(el.closest('input,textarea,select,button,a,summary,[contenteditable],pre,.codeEditor'))return true;for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(window.getComputedStyle?.(n)?.overflowX||''))return true}return false}
+ document.addEventListener('touchstart',e=>{g=null;if(e.touches.length!==1||excluded(e.target))return;let t=e.touches[0];g={x:t.clientX,y:t.clientY,top:(window.scrollY||0)<=3,time:Date.now(),mode:null}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!g||e.touches.length!==1){g=null;return}let t=e.touches[0],x=t.clientX-g.x,y=t.clientY-g.y;if(!g.mode&&Math.max(Math.abs(x),Math.abs(y))>22){if(Math.abs(x)>1.65*Math.abs(y))g.mode='back';else if(g.top&&y>0&&y>1.65*Math.abs(x))g.mode='refresh';else g.mode='scroll'}if((g.mode==='back'||g.mode==='refresh')&&e.cancelable)e.preventDefault()},{passive:false});
+ document.addEventListener('touchend',e=>{let start=g;g=null;if(!start||e.changedTouches.length!==1||Date.now()-start.time>1600)return;let t=e.changedTouches[0],x=t.clientX-start.x,y=t.clientY-start.y;if(window.getSelection?.()?.toString())return;if(start.mode==='back'&&Math.abs(x)>=75&&Math.abs(x)>1.65*Math.abs(y)){if(e.cancelable)e.preventDefault();goBack()}else if(start.mode==='refresh'&&y>=90&&y>1.65*Math.abs(x)){if(e.cancelable)e.preventDefault();refreshView()}},{passive:false});
+ document.addEventListener('touchcancel',()=>{g=null},{passive:true});
+}
 function dateHeader(){let last=latestUnlocked(),closed=!last;return `<div class="dateRow"><button class="btn ghost small" data-action="prev" ${closed||selected===START?'disabled':''}>‹ Anterior</button><input id="dateSelect" type="date" min="${START}" max="${last||START}" value="${selected}" aria-label="Dia do percurso" ${closed?'disabled':''}><button class="btn ghost small" data-action="next" ${closed||selected>=last?'disabled':''}>Seguinte ›</button><button class="btn secondary small" data-action="today" ${closed?'disabled':''}>Hoje</button></div><div class="lockNote"><span aria-hidden="true">🔒</span> ${closed?'Os desafios abrem a 1 de janeiro de 2027.':'Dias seguintes bloqueados. Podes consultar os dias anteriores.'}</div>`}
 function lockedScreen(){return `<section class="hero"><div class="heroContent"><div class="overline">O teu percurso começa em breve</div><h2>Olá, Vanessa.<br><em>Um novo dia<br>está a chegar.</em></h2><p>Os desafios abrem no dia 01/01/2027. Já podes preparar a tua agenda física para esse dia e confirmar o teu ponto de partida.</p><button class="btn heroCta" data-action="go" data-target="progress">Preparar o meu ponto de partida →</button><button class="btn secondary firstAgendaCta" data-action="go" data-target="journal">Preparar agenda de 1 de janeiro →</button></div><div class="heroArt" aria-hidden="true"></div></section><div class="card lockedCard"><span aria-hidden="true">🔒</span><div><h3>Primeiro dia: 1 de janeiro</h3><p>Os capítulos e desafios continuam fechados até à respetiva data. A preparação da agenda de 1 de janeiro já está disponível.</p><button class="btn secondary" data-action="checkdate">Verificar data de início</button></div></div>`}
-function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let fn={home:home,train:train,journal:journal,progress:progress,settings:settings}[page];if(selected>localDate()){selected=latestUnlocked()||START;calendarMonth=selected.slice(0,7)}$('main').innerHTML=(!latestUnlocked()&&['home','train'].includes(page))?lockedScreen():page==='journal'&&agendaPreparing()?prepJournal():fn();tickTimers()}
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let fn={home:home,train:train,journal:journal,progress:progress,settings:settings}[page];if(selected>localDate()){selected=latestUnlocked()||START;calendarMonth=selected.slice(0,7)}$('main').innerHTML=(!latestUnlocked()&&['home','train'].includes(page))?lockedScreen():page==='journal'&&agendaPreparing()?prepJournal():fn();tickTimers();if(navReady&&!navBusy){backButton();saveNav()}}
 function home(){let list=tasks(),done=countCurrent(),n=dayIndex(selected),phase=stage(selected),days=allDays(),percent=Math.round(done/list.length*100);return `${dateHeader()}
 <section class="hero"><div class="heroContent"><div class="overline">${esc(format(selected))} · Dia ${n+1}/${DAYS}</div><h2>Olá, Vanessa.<br><em>Um novo dia<br>para crescer.</em></h2><p>${esc(MONTHS[phase])}</p><button class="btn heroCta" data-action="go" data-target="train">Começar os desafios <span aria-hidden="true">→</span></button></div><div class="heroArt" aria-hidden="true"></div></section>
 <div class="homeSummary card"><div class="ring" role="img" aria-label="Plano diário: ${percent}% concluído" style="--percent:${percent}%"><div><strong>${percent}%</strong><small>concluído</small></div></div><div class="summaryBody"><h3>O meu progresso de hoje</h3><div class="summaryStats"><div><strong>${done}<small>/${list.length}</small></strong><span>Desafios feitos</span></div><div><strong>${days.length}</strong><span>Dias com registo</span></div></div><div class="bar" aria-label="Progresso diário"><i style="width:${percent}%"></i></div></div></div>
@@ -146,10 +202,10 @@ function findTask(id){return tasks().find(t=>taskKey(t)===id)}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast('Copiado.')}catch{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?'Copiado.':'Não foi possível copiar. Seleciona o texto manualmente.')}}
 document.addEventListener('click',async e=>{let nav=e.target.closest('[data-page]');if(nav){go(nav.dataset.page);return}let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id,d=record();switch(a){
 case 'go':go(b.dataset.target,b.dataset.area);break;
-case 'checkdate':if(latestUnlocked()){selected=latestUnlocked();go('home')}else toast('Ainda não chegou o dia 1 de janeiro de 2027.');break;
-case 'font':{const rd=$('bookReader');if(rd){rd.classList.toggle('largeText');b.textContent=rd.classList.contains('largeText')?'Aa · Maior':'Aa · Tamanho'}break}
-case 'area':currentArea=b.dataset.area;render();break;
-case 'nextarea':{let av=areas.filter(a=>tasks().some(t=>t.area===a.id)),i=av.findIndex(a=>a.id===currentArea);if(i+1<av.length){currentArea=av[i+1].id;render();window.scrollTo(0,0)}else go('home');break}
+case 'checkdate':if(latestUnlocked()){navigateView(()=>{selected=latestUnlocked();calendarMonth=selected.slice(0,7);page='home'})}else toast('Ainda não chegou o dia 1 de janeiro de 2027.');break;
+case 'font':{const rd=$('bookReader');if(rd){rd.classList.toggle('largeText');b.textContent=rd.classList.contains('largeText')?'Aa · Maior':'Aa · Tamanho';saveNav()}break}
+case 'area':selectArea(b.dataset.area);break;
+case 'nextarea':{let av=areas.filter(a=>tasks().some(t=>t.area===a.id)),i=av.findIndex(a=>a.id===currentArea);if(i+1<av.length)selectArea(av[i+1].id);else go('home');break}
 case 'prev':selectDay(addDate(selected,-1));break;case 'next':selectDay(addDate(selected,1));break;case 'today':selectDay(clampDate(localDate()));break;case 'date':selectDay(b.dataset.date);break;
 case 'calprev':case 'calnext':{let k=Number(calendarMonth.slice(5,7))+(a==='calnext'?1:-1);if(k>=1&&k<=Number((latestUnlocked()||START).slice(5,7))){calendarMonth='2027-'+String(k).padStart(2,'0');render()}break}
 case 'timer':{let key=timerKey(id),t=timers[key]??={left:Number(b.dataset.seconds),end:0};if(t.end){t.left=remaining(t);t.end=0}else{if(!t.left)t.left=Number(b.dataset.seconds);t.end=Date.now()+t.left*1000}tickTimers();break}
@@ -177,5 +233,5 @@ case 'reset':if(confirm('Apagar os dados desta versão? Exporta primeiro uma có
 }});
 document.addEventListener('input',e=>{let t=e.target,d=record();if(t.dataset.answer){d.answers[t.dataset.answer]=t.value;save();if(t.dataset.answer==='read'&&$('summaryWords'))$('summaryWords').textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+' palavras no resumo'}else if(t.dataset.journal){let id=t.dataset.journal;if(page==='journal'&&[...journalFields,...inspirationFields].some(([key])=>key===id)&&(!practice()||agendaPreparing()&&prepFields.includes(id))){agendaJournal(true)[id]=t.value;saveAgenda()}}else if(t.dataset.cross!==undefined){t.value=normalize(t.value).toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);(d.sudoku.crossword??={})[t.dataset.cross]=t.value;save()}else if(t.dataset.cell!==undefined&&!t.readOnly){t.value=t.value.replace(/[^1-4]/g,'').slice(0,1);(d.sudoku.puzzle??={})[t.dataset.cell]=t.value;save()}else if(t.dataset.baseline&&!data.baseline.confirmedAt){data.baseline[t.dataset.baseline]=t.value;persist()}else if(t.dataset.review&&canReviewMonth(monthlyKey(selected))&&!practice()){let m=(data.months[monthlyKey(selected)]??={});(m.reflection??={})[t.dataset.review]=t.value;persist()}else if(t.dataset.week&&!practice()){(data.weeks[weekKey(selected)]??={})[t.dataset.week]=t.value;persist()}else if(t.hasAttribute('data-monthnote')&&!practice()){(data.months[monthlyKey(selected)]??={}).note=t.value;persist()}});
 document.addEventListener('change',async e=>{let t=e.target;if(t.dataset.agendaCheck){if(page!=='journal'||practice())return;let d=record(),key=t.dataset.agendaCheck;d.journal[key]=t.checked?'feito':'';save();t.closest('label').classList.toggle('habitDone',t.checked);if(t.checked)toast('✨ Mais um passo para criares o hábito!')}else if(t.dataset.check){let d=record();d.done[t.dataset.check]=t.checked;save();t.closest('.task').classList.toggle('done',t.checked);toast(t.checked?'✨ Mais um passo! Desafio concluído.':'Desafio desmarcado.');if(t.checked)celebrate(t.closest('.task'));const ts=tasks().filter(x=>x.area===currentArea),done=ts.filter(x=>x.program?LANGS.some(l=>d.done?.['code-'+l]):d.done?.[x.id]).length,head=document.querySelector?.('.moduleHero');if(head){head.querySelector('small').textContent=done+' de '+ts.length+' concluídos';head.querySelector('.bar i').style.width=(100*done/ts.length)+'%'}}else if(t.id==='comparisonMonth'&&compareOptions().includes(t.value)){comparisonMonth=t.value;render()}else if(t.id==='dateSelect')selectDay(t.value);else if(t.id==='lang'){selectedLang=t.value;render()}else if(t.dataset.rating){let group=t.dataset.rating,obj=group==='base'?data.baseline:!practice()?(data.months[monthlyKey(selected)]??={}):null;if(obj){obj.ratings??={};if(t.value)obj.ratings[t.dataset.name]=Number(t.value);else delete obj.ratings[t.dataset.name];persist();render()}}else if(t.id==='importFile'&&t.files[0]){try{let v=validateImport(JSON.parse(await t.files[0].text()));if(!v)throw Error('Formato inválido');if(confirm('Substituir os registos atuais por esta cópia de segurança?')){data=v;persist();render();toast('Cópia de segurança importada.')}}catch{toast('Não foi possível reconhecer este ficheiro de cópia de segurança.')}}});
-$('backupTop').addEventListener('click',()=>go('settings'));setInterval(tickTimers,250);render();
+$('backupTop').addEventListener('click',()=>go('settings'));$('backTop')?.addEventListener('click',goBack);setInterval(tickTimers,250);startNavigation();
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
