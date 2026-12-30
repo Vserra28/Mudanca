@@ -1,5 +1,12 @@
-A MINHA MELHOR VERSÃO — 2027 · v11
+A MINHA MELHOR VERSÃO — 2027 · v12
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v12:
+- Até 31 de dezembro de 2026: pré-visualização de todos os 181 dias, incluindo desafios, agenda, leituras e revisões.
+- No dia 1 de janeiro de 2027, o modo de pré-visualização termina automaticamente e só o dia 1 fica disponível. A partir daí, é aberto um novo dia por data; os dias anteriores continuam acessíveis.
+- Os registos de teste, incluindo XP, respostas e revisões, são temporários (sessão do navegador), separados dos dados reais e descartados ao iniciar o percurso. Não entram nas exportações.
+- A preparação real da agenda do primeiro dia tem botão próprio. As definições e o ponto de partida são reais e mantêm-se. A data é a do dispositivo; não é necessário descarregar outra versão no dia 1.
+- As referências a bloqueio antes de janeiro nas novidades históricas abaixo foram substituídas por este modo de pré-visualização.
 
 NOVIDADES v11:
 - Rotina de segunda a sexta-feira atualizada: trabalho 08h30–17h30, almoço provável 13h30–14h30 (por confirmar), chegada a casa prevista entre 18h00 e 18h30, estudo sugerido 20h00–20h40 e reflexão 21h30.
@@ -50,7 +57,7 @@ COMO UTILIZAR:
 1. Extrai todos os ficheiros ZIP para a mesma pasta.
 2. Abre index.html num navegador que permita ficheiros locais e JavaScript.
 3. Para instalar como PWA, publica todos os ficheiros num alojamento HTTPS privado (esta edição contém respostas pessoais). Abre o endereço no Chrome e procura "Adicionar ao ecrã principal" ou "Instalar aplicação".
-4. Antes de janeiro, os desafios estão fechados. O ponto de partida já apresenta respostas sugeridas; podem ser corrigidas e confirmadas desde já. Acede também a Agenda para preparar o dia 1 de janeiro.
+4. Antes de janeiro, explora a aplicação em modo de teste. Corrige e confirma o ponto de partida, se quiseres. Usa o botão de preparação da agenda real para guardar o plano do dia 1.
 5. Registos, código e reflexões são guardados no navegador; exporta cópias JSON em Mais > Exportar registos. A importação substitui os dados atuais após confirmação. Se usares outro endereço ou outro dispositivo, importa a cópia.
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
