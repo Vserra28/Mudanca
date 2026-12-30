@@ -117,3 +117,8 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 .previewNotice b{font-size:1.04rem;color:#524321}.previewNotice p{margin:5px 0 0;font-size:.88rem;line-height:1.5}.previewNotice small{line-height:1.45;color:#65563b;font-size:.76rem}.previewNotice .btn{justify-self:start;white-space:normal;text-align:left}
 /* Feriados nacionais: marcação discreta que preserva o estado de bloqueio. */
 .calendar button.holiday{box-shadow:inset 0 0 0 2px #b58b3b}
+
+.theme-movement{--accent:#35705d;--tint:#e1ede1;--edge:#bcd3c0}
+.movementGuide{border:1px solid #bcd3c0;border-left:4px solid #35705d;border-radius:16px;background:#f1f7ed;color:#264b3c;padding:14px 16px;margin:12px 0}
+.movementGuide h3{margin:0 0 7px;font-size:1.04rem;color:#35705d}.movementGuide p{margin:0 0 8px;line-height:1.5}.movementGuide details{font-size:.92rem;margin:4px 0 0}.movementGuide details p{margin:8px 0 0}
+.theme-movement .taskBody{white-space:pre-line;line-height:1.65}

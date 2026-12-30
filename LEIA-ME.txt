@@ -1,5 +1,17 @@
-A MINHA MELHOR VERSÃO — 2027 · v13
+A MINHA MELHOR VERSÃO — 2027 · v15
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v15:
+- A Sala de Concentração passa a utilizar o croché nos dias livres, incluindo fins de semana, feriados e dias marcados como Dia livre / feriado / férias na Agenda. Nos dias de trabalho, conserva as atividades habituais.
+- Há um bloco opcional de 20 minutos de croché com um objetivo pequeno (contagem, acabamento, amostra, carreira ou passo da receita) e um desafio de conclusão/retoma da mesma sessão. Podes usar a peça da Oficina de Fios, sem fazer uma segunda atividade de croché; o foco e o croché têm objetivos diferentes, mas partilham a sessão.
+- A agenda física e o horário acompanham esta escolha automaticamente. A Oficina de Fios mantém os seus desafios específicos de fim de semana. Nos dias livres personalizados, os restantes desafios seguem o calendário de conteúdos. Os identificadores de concentração são mantidos, preservando as marcações e respostas existentes.
+
+NOVIDADES v14:
+- O Jardim da Serenidade foi substituído pelo Jardim do Movimento: exercícios físicos suaves em casa, com duas atividades por dia, instruções passo a passo, temporizador facultativo e apontamento opcional.
+- Janeiro começa com 5 minutos de exercício; a duração sugerida cresce gradualmente, sem saltos, pesos ou obrigação de completar o tempo. Alternam marcha, força suave, coordenação, mobilidade e recuperação. A partir de 21 de março, em alguns dias podes optar por uma caminhada de duração gradual (10 a 20 minutos), ou pela alternativa dentro de casa.
+- O plano diário e a agenda física mostram uma proposta de movimento, sem horário rígido. A autoestima e a reflexão pessoal permanecem. A avaliação mensal recebe um novo campo Movimento e bem-estar; as notas anteriores de inteligência e independência emocional conservam os seus significados.
+- Uma nova conquista regista cinco dias de movimento. As respostas e marcações dos exercícios antigos não são confundidas com exercícios físicos. Mantêm-se o bloqueio de dias, a pré-visualização e feriados.
+- A aplicação contém exercícios gerais de baixa intensidade e não substitui aconselhamento médico individual. Consulta as referências de força, equilíbrio, exercícios sentados, flexibilidade e caminhadas do NHS nas Definições. Se tiveres limitações de saúde, confirma antes os movimentos adequados e interrompe se sentires dor, tonturas ou falta de ar invulgar.
 
 NOVIDADES v13:
 - Feriados nacionais do percurso (1/1, 26/3, 28/3, 25/4, 1/5, 27/5 e 10/6) são dias livres, sem trabalho, programação ou backoffice. A leitura, autoestima, memória e outras áreas pessoais continuam disponíveis, sem obrigação de cumprir tudo.

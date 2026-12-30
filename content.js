@@ -5,7 +5,7 @@ const areas=[
 {id:'memory',realm:'Câmara dos enigmas',name:'Memória e raciocínio',icon:'🧩',desc:'Memorização, lógica e sudoku'},
 {id:'focus',realm:'Sala de concentração',name:'Concentração e disciplina',icon:'🎯',desc:'Atenção, prioridades e conclusão'},
 {id:'esteem',realm:'A magia que existe em mim',name:'Autoestima',icon:'♥',desc:'Afirmações, autovalorização e coragem'},
-{id:'emotion',realm:'Jardim da serenidade',name:'Inteligência emocional',icon:'🌿',desc:'Emoções, limites e autonomia'},
+{id:'movement',realm:'Jardim do movimento',name:'Movimento e bem-estar',icon:'🌿',desc:'Exercícios leves em casa e caminhadas'},
 {id:'code',realm:'Laboratório de código',name:'Programação',icon:'⌘',desc:'C, Java, JS, PHP, SQL e HTML'},
 {id:'office',realm:'Arquivo encantado',name:'Backoffice',icon:'▤',desc:'Arquivo, processos, Excel e documentos'},
 {id:'crochet',realm:'Oficina de fios encantados',name:'Croché',icon:'🧶',desc:'Técnicas e projetos de fim de semana'}
@@ -67,20 +67,6 @@ const esteemPrompts=[
 ['Carta breve','Escreve cinco linhas para uma versão tua que está a ter um dia difícil.'],
 ['O peso das opiniões','Distingue uma crítica útil de uma opinião que não te ajuda. Que critérios usaste?']
 ];
-const emotionPrompts=[
-['Factos ou interpretação','Escolhe uma situação e separa o que observaste daquilo que imaginaste. Escreve duas interpretações alternativas.'],
-['Nomear sem julgar','Completa: sinto ___; noto ___; preciso de ___. Escolhe uma ação pequena que respeite essa necessidade.'],
-['Círculo de controlo','Divide uma preocupação entre o que depende de ti e o que não depende. Escolhe uma ação da primeira parte.'],
-['Uma pausa antes de reagir','Identifica uma mensagem ou decisão que te desperta urgência. Se não for urgente, espera uns minutos e escreve o objetivo da tua resposta.'],
-['Reciprocidade','Define três sinais de reciprocidade numa relação, incluindo amizade. Que sinais observas sem fazer suposições?'],
-['A minha companhia','Planeia 20 minutos de uma atividade que gostas, mesmo sem companhia. Se quiseres contacto, combina também algo com alguém.'],
-['Comunicação assertiva','Pratica a fórmula: quando acontece X, sinto Y, preciso de Z. Escreve uma frase que possas usar.'],
-['Solidão e ligação','Distingue necessidade de descanso de necessidade de companhia. Escolhe contactar alguém ou reservar um momento para ti, conforme o que precisas.'],
-['Comparação','Recorda uma comparação recente. Identifica uma diferença de contexto e recentra-te num objetivo teu.'],
-['Desligar do trabalho','Cria uma ação de fecho do dia de trabalho: revisão de pendentes, guardar documentos e escolher o primeiro passo de amanhã.'],
-['Fronteiras','Escolhe um limite que dependa da tua ação, não de obrigar outra pessoa a mudar. Formula-o com clareza.'],
-['Frustração','Escreve o que pretendias, o que aconteceu e que alternativas existem. Escolhe uma que não te magoe.']
-];
 const focusPrompts=[
 'Escolhe uma tarefa de arquivo, leitura ou estudo. Define o resultado concreto antes de começar.',
 'Organiza três prioridades: uma indispensável, uma importante e uma que pode esperar.',
@@ -115,7 +101,66 @@ const NATIONAL_HOLIDAYS=Object.freeze({
 function holidayName(k){return NATIONAL_HOLIDAYS[k]||''}
 function isWorkDay(k){return !holidayName(k)&&![0,6].includes(weekDay(k))}
 function weekdayNumber(k){let n=0;for(let i=0;i<dayIndex(k);i++)if(isWorkDay(addDate(START,i)))n++;return n}
-function dateTasks(k){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(weekDay(k)),r=random(n*971+65),lesson=readings[n%readings.length],topic=esteemPrompts[(n*5+Math.floor(n/16))%esteemPrompts.length],em=emotionPrompts[(n*7+Math.floor(n/12))%emotionPrompts.length];
+// Sessões introdutórias, sem impacto e com progressão facultativa.
+function movementPlan(k){
+ const m=stage(k),day=weekDay(k),n=dayIndex(k),spring=k>='2027-03-21',reps=[5,6,6,7,8,8][m],mins=[5,7,8,10,12,12][m],walkMins=m===2?10:m===3?12:m===4?15:20;
+ const warm='1. Começa por 1 minuto de marcha leve no lugar ou sentada, levantando alternadamente os pés.';
+ const finish=' Faz pausas quando precisares. Podes terminar antes do tempo.';
+ const chair='Usa uma cadeira firme, sem rodas, encostada à parede.';
+ let title,body,duration=mins,walking=false;
+ if(spring&&[2,5,6].includes(day)){
+  walking=true;duration=walkMins;title='Caminhada ao teu ritmo';
+  body='1. Se o tempo estiver agradável, calça sapatos confortáveis e escolhe um percurso plano, seguro e próximo de casa.\n2. Começa devagar durante 2 minutos. Depois caminha a uma velocidade que te permita conversar, até perfazer cerca de '+duration+' minutos, se estiveres confortável.\n3. Abranda no final. Se estiver chuva, vento, demasiado calor ou escuro, faz a alternativa dentro de casa: marcha no lugar ou sentada e pequenos percursos pela divisão; alterna 1 minuto de movimento e 30 segundos de pausa. Podes fazer menos tempo.'+finish;
+ }else if(day===1||day===4){
+  title=day===1?'Força suave · pernas e postura':'Força e estabilidade em casa';
+  body=warm+'\n2. '+chair+' Senta-te com os pés apoiados. Inclina-te ligeiramente para a frente, levanta-te devagar e volta a sentar-te com controlo. Repete '+reps+' vezes, ou menos se for preciso. Usa apoio se necessário.\n3. Sentada, estica uma perna à frente sem forçar o joelho; regressa à posição inicial. Faz '+reps+' de cada lado.\n4. Fica de pé junto à cadeira, se te sentires estável, e eleva e baixa os calcanhares '+reps+' vezes. Podes fazer o mesmo sentada. '+(m>=3?'Se estiveres muito confortável, podes repetir apenas uma sequência de exercícios.':'Uma sequência é suficiente.')+finish;
+ }else if(day===3){
+  title='Equilíbrio e coordenação';
+  body=warm+'\n2. Junto a uma parede ou apoio firme, faz 4 passos pequenos para um lado e 4 para o outro. Mantém o olhar em frente e os joelhos ligeiramente fletidos. Repete 2 vezes.\n3. Com os pés afastados à largura das ancas, transfere lentamente o peso de um pé para o outro '+reps+' vezes. Mantém os dois pés no chão. Alternativa sentada: estica alternadamente cada perna e pousa o pé.\n4. Termina com os pés apoiados, relaxando os ombros.'+finish;
+ }else if(day===0){
+  duration=5;title='Domingo de recuperação';
+  body='Hoje é um dia mais tranquilo. Senta-te numa cadeira firme e faz 5 círculos lentos com os ombros para trás, 5 elevações alternadas dos calcanhares e 3 rotações pequenas do tronco para cada lado (sem torcer nem forçar). Se te apetecer, termina com 2 minutos de marcha muito leve, sentada ou de pé. Descansar também é uma escolha válida; não precisas de compensar nenhum desafio.';
+ }else if(day===6){
+  title='Movimento com música · sem saltos';
+  body=warm+'\n2. Escolhe uma música de que gostas. Alterna passos pequenos para a direita e para a esquerda, ou marcha sentada. Mantém os movimentos suaves, sem saltos.\n3. A cada minuto, faz uma pausa de 20–30 segundos se precisares. Continua apenas enquanto te sentires confortável.\n4. Nos últimos instantes, abranda, senta-te e descansa.'+finish;
+ }else{
+  title=n===0?'Primeiro movimento do ano':'Marcha e passos leves em casa';
+  body=warm+'\n2. Num espaço desimpedido, dá passos curtos para a frente e para trás ou marcha sem sair do lugar. Se preferires, faz a marcha sentada.\n3. Alterna 1 minuto de movimento com uma pausa de 30 segundos, até ao tempo sugerido. Não precisas de levantar muito os pés.\n4. Durante o último minuto, abranda e termina com calma.'+finish;
+ }
+ const mobility=[
+  ['Ombros e braços','Sentada ou de pé, relaxa os ombros. Faz 5 círculos lentos para trás e 5 para a frente. Depois, aproxima levemente as omoplatas 5 vezes. Sem elevar os braços acima do que for confortável.'],
+  ['Tornozelos e pés','Senta-te com os pés no chão. Levanta os calcanhares e pousa-os 5 vezes; depois levanta as pontas dos pés 5 vezes. Faz 5 círculos pequenos com cada tornozelo, sem forçar.'],
+  ['Alongamento gentil das pernas','Sentada, estende uma perna, mantendo o calcanhar no chão. Se for confortável, inclina ligeiramente o tronco em frente, com as costas direitas, até notar uma tensão suave. Mantém 10 segundos e muda de perna. Repete uma vez, sem dor.'],
+  ['Mobilidade do pescoço e ombros','Senta-te com os ombros relaxados. Vira lentamente a cabeça para a direita, só até onde for confortável, volta ao centro e repete à esquerda. Faz 3 de cada lado. Termina com 5 círculos de ombros.'],
+  ['Pausa ativa na cadeira','Sentada com as costas direitas, eleva um pé de cada vez durante 30 segundos. Estica suavemente os dedos das mãos, sem os forçar. Faz 5 movimentos leves dos ombros para trás.'],
+  ['Voltar à calma','Abranda e senta-te, se preferires. Apoia os pés no chão, relaxa os ombros e respira normalmente. Faz 5 elevações suaves dos calcanhares. Descansa o tempo que precisares.'],
+  ['Mobilidade suave do tronco','Sentada, pousa as mãos nas coxas. Vira o peito ligeiramente para a direita, mantendo as ancas quietas, e volta ao centro. Repete 3 vezes por lado, apenas numa amplitude confortável. Finaliza relaxando os ombros.']
+ ][(n+Math.floor(n/7))%7];
+ return{title: title+' · '+duration+' min',body,duration,walking,mobilityTitle:mobility[0]+' · 2 min',mobilityBody:mobility[1]+' Não forces nenhum movimento. Podes descansar antes de terminar.',agenda:walking?'Caminhada '+duration+' min ou marcha em casa':'Movimento em casa · '+duration+' min'};
+}
+function focusTasks(k,working=isWorkDay(k)){
+ const n=dayIndex(k),m=stage(k);
+ if(working)return [
+  {area:'focus',id:'focus',title:'Concentração · 20 minutos',body:focusPrompts[(n+m)%focusPrompts.length]+' Trabalha sem usar o telemóvel para outras atividades. Assim que surgir uma distração, regressa à tarefa.',timer:20,prompt:'Qual a tarefa? O que consegui?'},
+  {area:'focus',id:'finish',title:'Terminar antes de mudar',body:'Define uma tarefa pequena '+['de organização','de estudo','do teu projeto','de arquivo ou revisão','de escrita','que tens adiado'][n%6]+'. Escreve o resultado esperado, conclui-a e só depois inicia outra.',prompt:'Tarefa e resultado'}
+ ];
+ const goals=[
+  'Avançar uma carreira ou parte de uma volta de amigurumi.',
+  'Trabalhar uma pequena sequência de pontos baixos, mantendo uma tensão regular.',
+  'Contar os pontos de uma carreira e colocar o marcador no sítio certo.',
+  'Seguir um pequeno passo da receita da peça em que estás a trabalhar.',
+  'Experimentar uma amostra de uma técnica em que queiras ganhar confiança.',
+  'Rematar um fio ou terminar uma pequena parte da peça.',
+  'Repetir um motivo ou avançar alguns pontos de um projeto que já começaste.',
+  'Praticar aumentos ou diminuições numa pequena amostra, conforme a receita.'
+ ];
+ const goal=goals[(n+Math.floor(n/7))%goals.length];
+ return [
+  {area:'focus',id:'focus',title:'Croché com concentração · 20 minutos',body:'Hoje é dia livre. Escolhe uma peça que já tenhas em mãos ou uma pequena amostra. Se houver um desafio na Oficina de Fios, podes usar esse mesmo projeto.\n\n1. Prepara o fio, a agulha e o marcador.\n2. Define um objetivo pequeno: '+goal+'\n3. Inicia o temporizador. Trabalha ao teu ritmo, numa única peça, agrupando e contando os pontos conforme a receita. Evita notificações; se te distraíres, regressa ao ponto em que estavas.\n4. Quando o tempo terminar, ou antes se precisares de uma pausa, marca o ponto onde ficaste. Não é necessário acabar a peça nem trabalhar depressa.',timer:20,prompt:'Que peça escolhi? Até onde avancei?'},
+  {area:'focus',id:'finish',title:'Terminar um pequeno passo de croché',body:'Usa o mesmo bloco de croché, sem fazer outra sessão. O objetivo é concluir um passo possível: '+goal+' Se não o terminares, identifica exatamente onde vais retomar. Guarda o fio e a receita, confirma a contagem se for pertinente e reconhece o que conseguiste. Podes também escolher outro pequeno objetivo pessoal, caso não te apeteça fazer croché.',prompt:'O meu pequeno objetivo e o resultado (opcional)'}
+ ];
+}
+function dateTasks(k,working=isWorkDay(k)){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(weekDay(k)),r=random(n*971+65),lesson=readings[n%readings.length],topic=esteemPrompts[(n*5+Math.floor(n/16))%esteemPrompts.length],movement=movementPlan(k);
  const task=(area,id,title,body,more={})=>({area,id,title,body,...more});
  let a=[
  task('knowledge','read','Leitura ativa · 15 minutos',lesson[0]+'\n'+lesson[1]+'\n\n'+['Distingue a ideia central de um pormenor.','Identifica duas relações de causa e efeito, quando existirem.','Procura uma aplicação do tema na tua vida.','Identifica uma questão que o texto não responde.','Compara o tema com um conhecimento que adquiriste antes.','Explica a ideia a alguém que nunca ouviu falar do tema.'][m]+'\n\nLê o texto com atenção. Usa o tempo restante para ler 15 minutos no total de um livro ou artigo à tua escolha. Fecha o texto e escreve as ideias principais.',{timer:15,answer:'Ideias de referência: '+lesson[1],prompt:'Resume sem consultar.'}),
@@ -125,13 +170,12 @@ function dateTasks(k){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(week
  task('memory','list','Memória de palavras', 'Observa a lista durante '+(m<2?45:30)+' segundos, tapa-a e escreve as palavras de que te recordas. A ordem não é obrigatória.',{memory:shuffled(words,r).slice(0,Math.min(12,6+m)),seconds:m<2?45:30}),
  task('memory','logic','Raciocínio sem internet','Resolve antes de consultar a solução.',logic(n,m,r)),
  task('memory','puzzle',n%3===0?'Sudoku 4×4':n%3===1?'Palavras cruzadas':'Enigma de vocabulário',n%3===0?'Completa o sudoku 4×4: cada linha, coluna e bloco 2×2 deve conter os números de 1 a 4 sem repetição.':n%3===1?'Resolve as duas pistas: as palavras encontram-se numa letra em comum.':'Descobre a palavra através da pista.',n%3===0?{sudoku:sudoku(n,m)}:n%3===1?{crossword:crossword(n)}:wordPuzzle(n)),
- task('focus','focus','Concentração · 20 minutos',focusPrompts[(n+m)%focusPrompts.length]+' Trabalha sem usar o telemóvel para outras atividades. Assim que surgir uma distração, regressa à tarefa.',{timer:20,prompt:'Qual a tarefa? O que consegui?' }),
- task('focus','finish','Terminar antes de mudar','Define uma tarefa pequena '+['de organização','de estudo','do teu projeto',isWorkDay(k)?'de arquivo ou revisão':'de organização pessoal ou revisão','de escrita','que tens adiado'][n%6]+'. Escreve o resultado esperado, conclui-a e só depois inicia outra.',{prompt:'Tarefa e resultado'}),
+ ...focusTasks(k,working),
  task('esteem','affirm','Afirmação e mensagem do dia',affirmations[n%affirmations.length]+'\n\n'+motivations[(n*7+m)%motivations.length],{prompt:'Que parte desta afirmação consigo pôr em prática?' }),
  task('esteem','esteem','Desafio: '+topic[0],topic[1],{prompt:'A minha reflexão'}),
  task('esteem','courage','Pequeno ato de confiança',['Expressa uma preferência sem pedir desculpa por tê-la.','Faz uma escolha de roupa ou atividade de acordo com o teu gosto.','Identifica uma coisa que fizeste bem sem a minimizar.','Formula uma opinião num contexto seguro.','Faz um plano agradável para ti, sem depender de convite.','Se receberes uma opinião discordante, lembra-te de que não precisas de concordar.'][n%6],{prompt:'O que aconteceu e como me senti?'}),
- task('emotion','emotion',em[0],em[1],{prompt:'A minha reflexão'}),
- task('emotion','wellbeing','Um momento para mim',['Descansa alguns minutos sem te cobrares produtividade.','Reserva tempo para algo criativo.','Combina um momento de ligação saudável com alguém, se te apetecer.','Faz uma pausa e repara no que te rodeia.','Organiza um pequeno espaço que usas frequentemente.','Escolhe uma atividade agradável que não exija aprovação.'][n%6],{prompt:'O que fiz por mim?'})];
+ task('movement','move-main',movement.title,movement.body,{timer:movement.duration,prompt:'Registo opcional: o que fiz, minutos e como me senti?'}),
+ task('movement','move-reset',movement.mobilityTitle,movement.mobilityBody,{timer:2,prompt:'Registo opcional: senti-me confortável?'})];
  if(weekend){a.push(task('crochet','crochet',...crochet(k)));}else if(isWorkDay(k)){a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
  if(m===0){
    const ch=JAN_BOOK.chapters[n];
