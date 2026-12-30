@@ -8,7 +8,7 @@ const areas=[
 {id:'movement',realm:'Jardim do movimento',name:'Movimento e bem-estar',icon:'🌿',desc:'Exercícios leves em casa e caminhadas'},
 {id:'code',realm:'Laboratório de código',name:'Programação',icon:'⌘',desc:'C, Java, JS, PHP, SQL e HTML'},
 {id:'office',realm:'Arquivo encantado',name:'Backoffice',icon:'▤',desc:'Arquivo, processos, Excel e documentos'},
-{id:'crochet',realm:'Oficina de fios encantados',name:'Croché',icon:'🧶',desc:'Técnicas e projetos de fim de semana'}
+{id:'crochet',realm:'Oficina de fios encantados',name:'Croché',icon:'🧶',desc:'Técnicas e pequenos projetos nos dias livres'}
 ];
 const MONTHS=['Reconhecer o meu valor e rever fundamentos','Treinar a mente e criar rotinas','Construir confiança e resolver problemas','Praticar autonomia e aprofundar competências','Ganhar confiança e melhorar processos','Consolidar e criar um projeto final'];
 const affirmations=[
@@ -144,20 +144,10 @@ function focusTasks(k,working=isWorkDay(k)){
   {area:'focus',id:'focus',title:'Concentração · 20 minutos',body:focusPrompts[(n+m)%focusPrompts.length]+' Trabalha sem usar o telemóvel para outras atividades. Assim que surgir uma distração, regressa à tarefa.',timer:20,prompt:'Qual a tarefa? O que consegui?'},
   {area:'focus',id:'finish',title:'Terminar antes de mudar',body:'Define uma tarefa pequena '+['de organização','de estudo','do teu projeto','de arquivo ou revisão','de escrita','que tens adiado'][n%6]+'. Escreve o resultado esperado, conclui-a e só depois inicia outra.',prompt:'Tarefa e resultado'}
  ];
- const goals=[
-  'Avançar uma carreira ou parte de uma volta de amigurumi.',
-  'Trabalhar uma pequena sequência de pontos baixos, mantendo uma tensão regular.',
-  'Contar os pontos de uma carreira e colocar o marcador no sítio certo.',
-  'Seguir um pequeno passo da receita da peça em que estás a trabalhar.',
-  'Experimentar uma amostra de uma técnica em que queiras ganhar confiança.',
-  'Rematar um fio ou terminar uma pequena parte da peça.',
-  'Repetir um motivo ou avançar alguns pontos de um projeto que já começaste.',
-  'Praticar aumentos ou diminuições numa pequena amostra, conforme a receita.'
- ];
- const goal=goals[(n+Math.floor(n/7))%goals.length];
+ const project=crochet(k)[0].replace(/^Técnica: |^Projeto de domingo — |^Projeto: /,'');
  return [
-  {area:'focus',id:'focus',title:'Croché com concentração · 20 minutos',body:'Hoje é dia livre. Escolhe uma peça que já tenhas em mãos ou uma pequena amostra. Se houver um desafio na Oficina de Fios, podes usar esse mesmo projeto.\n\n1. Prepara o fio, a agulha e o marcador.\n2. Define um objetivo pequeno: '+goal+'\n3. Inicia o temporizador. Trabalha ao teu ritmo, numa única peça, agrupando e contando os pontos conforme a receita. Evita notificações; se te distraíres, regressa ao ponto em que estavas.\n4. Quando o tempo terminar, ou antes se precisares de uma pausa, marca o ponto onde ficaste. Não é necessário acabar a peça nem trabalhar depressa.',timer:20,prompt:'Que peça escolhi? Até onde avancei?'},
-  {area:'focus',id:'finish',title:'Terminar um pequeno passo de croché',body:'Usa o mesmo bloco de croché, sem fazer outra sessão. O objetivo é concluir um passo possível: '+goal+' Se não o terminares, identifica exatamente onde vais retomar. Guarda o fio e a receita, confirma a contagem se for pertinente e reconhece o que conseguiste. Podes também escolher outro pequeno objetivo pessoal, caso não te apeteça fazer croché.',prompt:'O meu pequeno objetivo e o resultado (opcional)'}
+  {area:'focus',id:'focus',title:'Croché com concentração · 20 minutos',body:'O desafio de croché de hoje é «'+project+'». Abre a área Croché para veres a receita e os materiais. Podes também continuar a tua própria peça.\n\n1. Prepara o material e marca o sítio onde estás.\n2. Escolhe uma etapa pequena da receita: uma carreira, uma volta ou um acabamento.\n3. Inicia o temporizador partilhado e pratica sem alternar tarefas. Se te distraíres, regressa à peça.\n4. Quando terminares, marca o ponto de retoma. Faz uma pausa quando precisares; não é necessário acabar a peça.',timer:20,sharedAnswer:'crochet',prompt:'A minha peça, etapa realizada e pequena conquista'},
+  {area:'focus',id:'finish',title:'Terminar um pequeno passo de croché',body:'Usa a mesma sessão, sem começar um novo bloco. Confirma a carreira, volta ou acabamento que escolheste. Se não o terminares, deixa o marcador no ponto de retoma e identifica o próximo passo. Podes reconhecer o progresso mesmo que a peça fique por terminar.',prompt:'Próximo passo, se quiseres registar'}
  ];
 }
 function dateTasks(k,working=isWorkDay(k)){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(weekDay(k)),r=random(n*971+65),lesson=readings[n%readings.length],topic=esteemPrompts[(n*5+Math.floor(n/16))%esteemPrompts.length],movement=movementPlan(k);
@@ -176,7 +166,7 @@ function dateTasks(k,working=isWorkDay(k)){const n=dayIndex(k),m=stage(k),weeken
  task('esteem','courage','Pequeno ato de confiança',['Expressa uma preferência sem pedir desculpa por tê-la.','Faz uma escolha de roupa ou atividade de acordo com o teu gosto.','Identifica uma coisa que fizeste bem sem a minimizar.','Formula uma opinião num contexto seguro.','Faz um plano agradável para ti, sem depender de convite.','Se receberes uma opinião discordante, lembra-te de que não precisas de concordar.'][n%6],{prompt:'O que aconteceu e como me senti?'}),
  task('movement','move-main',movement.title,movement.body,{timer:movement.duration,prompt:'Registo opcional: o que fiz, minutos e como me senti?'}),
  task('movement','move-reset',movement.mobilityTitle,movement.mobilityBody,{timer:2,prompt:'Registo opcional: senti-me confortável?'})];
- if(weekend){a.push(task('crochet','crochet',...crochet(k)));}else if(isWorkDay(k)){a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
+ if(!working){a.push(task('crochet','crochet',...crochet(k)));}else{a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
  if(m===0){
    const ch=JAN_BOOK.chapters[n];
    if(ch){
@@ -427,7 +417,24 @@ const crochetLessons=[
 ['Argola para porta-chaves','Com uma peça de amostra, usa fio resistente para criar uma pequena laçada, passa-a pela estrutura e reforça a fixação em vários pontos. Faz teste suave de resistência.','Não depender de uma única alça de fio felpudo; não usar em brinquedos para bebés sem avaliação adequada.'],
 ['Projeto original','Desenha um pequeno objeto original usando uma esfera, um oval e um detalhe bordado. Define materiais, contagens e ordem de montagem antes de começar.','Faz uma amostra primeiro e ajusta ao fio Velvet ou algodão.']
 ];
-function crochet(k){let n=dayIndex(k),week=Math.floor((n+weekDay(START)-1)/7),m=stage(k),sat=weekDay(k)===6,idx=Math.min(11,Math.floor(m*2)+(week%2)),v=crochetLessons[idx];if(sat)return['Técnica: '+v[0],v[1]+'\nMaterial sugerido: fio à escolha, agulha compatível, marcador, tesoura e agulha de lã.\n'+v[2],{prompt:'Fio, agulha, contagem final e o que aprendi.'}];return['Projeto de domingo — '+v[0], 'Aplica a técnica do sábado numa peça ou amostra tua. '+v[1]+'\nEscolhe uma variação de cor ou tamanho adequada à tua experiência e regista a alteração. '+v[2]+' Se preferires, termina um projeto já iniciado.',{prompt:'Projeto, materiais, cores, etapas, alterações e resultado.'}];}
+const freeDayProjects=[
+ ['Marcador de livro','Fio de algodão ou outro fio à escolha, agulha indicada para o fio, tesoura, marcador e agulha de lã.','1. Faz 9 corr.\n2. A partir da segunda corr, faz 8 pb.\n3. Faz 1 corr para virar (não conta como ponto), vira e trabalha 8 pb.\n4. Repete até teres 12 carreiras, ou o comprimento que pretenderes. Mantém 8 pb em cada carreira.\n5. Remata e esconde as pontas quando terminares.','Hoje podes fazer apenas as primeiras carreiras, contar 8 pb em cada uma e marcar a retoma.'],
+ ['Base redonda','Fio de algodão, agulha compatível e marcador de pontos.','1. AM com 6 pb.\n2. V2: 6 aum (12).\n3. V3: (1 pb, 1 aum) × 6 (18).\n4. V4: (2 pb, 1 aum) × 6 (24).\n5. V5: (3 pb, 1 aum) × 6 (30).\n6. Se precisares de uma base maior, V6: (4 pb, 1 aum) × 6 (36). Remata sem repuxar.','Mantém a base plana e verifica a contagem no final de cada volta.'],
+ ['Mini esfera decorativa','Fio à escolha, agulha, marcador, enchimento e agulha de lã.','1. AM com 6 pb.\n2. V2: 6 aum (12).\n3. V3: (1 pb, 1 aum) × 6 (18).\n4. V4–6: 18 pb em cada volta.\n5. V7: (1 pb, 1 dim) × 6 (12). Enche moderadamente.\n6. V8: 6 dim (6). Remata deixando fio para fechar a abertura; passa pela alça da frente dos 6 pontos e fecha.','Faz uma ou duas voltas e confirma a contagem. Pode ficar para continuar noutro dia.'],
+ ['Bolsa pequena','Fio e agulha compatíveis, tesoura e agulha de lã.','1. Faz 13 corr.\n2. Faz 12 pb a partir da segunda corr.\n3. Vira com 1 corr que não conta como ponto e mantém 12 pb até teres 18 carreiras.\n4. Dobra o retângulo ao meio. Com agulha de lã, une as duas laterais, deixando a abertura de cima livre.\n5. Esconde as pontas.','Trabalha uma carreira de cada vez; a montagem pode ficar para outro dia.'],
+ ['Amostra de textura','Fio, agulha e marcador.','1. Faz 13 corr e, a partir da segunda, 12 pb.\n2. Vira com 1 corr e faz 12 pb.\n3. Na carreira seguinte, apanha apenas a alça de trás (BLO) de cada ponto.\n4. Na próxima, usa as duas alças normalmente.\n5. Alterna BLO e pontos normais até teres 8 carreiras. Remata.','Compara a textura e mantém 12 pb em todas as carreiras.'],
+ ['Mini etiqueta oval','Fio de algodão, agulha, marcador e tesoura.','1. Faz 6 corr.\n2. A partir da segunda, faz 4 pb.\n3. Na última corr, faz 3 pb para contornar a ponta.\n4. Pelo lado oposto da corrente, faz 3 pb, depois 2 pb na corr de início da volta (12 pb ao todo).\n5. Une ao primeiro pb com ponto baixíssimo e remata. Se quiseres, borda uma inicial.','Identifica as duas extremidades e conta todos os 12 pb.']
+];
+function crochet(k){
+ let n=dayIndex(k),week=Math.floor((n+weekDay(START)-1)/7),m=stage(k),day=weekDay(k),sat=day===6,idx=Math.min(11,Math.floor(m*2)+(week%2)),v=crochetLessons[idx];
+ const opt={timer:20,timerId:'focus',sharedAnswer:'crochet',prompt:'A minha peça, etapa realizada e pequena conquista'};
+ const shared='\n\nSessão de hoje: pratica apenas uma etapa durante o bloco partilhado de concentração. Podes continuar a tua peça atual em alternativa. Marca onde ficaste e faz pausas conforme precisares.';
+ if(day!==0&&day!==6||holidayName(k)){
+  let p=freeDayProjects[m];return ['Projeto: '+p[0],'Material: '+p[1]+'\n\nPasso a passo\n'+p[2]+'\n\nObjetivo: '+p[3]+'\nLegenda: corr = corrente; pb = ponto baixo; AM = anel mágico; aum = 2 pb no mesmo ponto; dim = unir 2 pontos num; BLO = alça de trás.'+shared,opt];
+ }
+ if(sat)return['Técnica: '+v[0],'Material: fio à escolha, agulha compatível, marcador, tesoura e agulha de lã.\n\nPasso a passo\n'+v[1]+'\n\nO que observar: '+v[2]+shared,opt];
+ return['Projeto de domingo — '+v[0],'Material: fio à escolha, agulha compatível e marcador.\n\n1. Retoma a técnica do sábado numa peça ou amostra tua.\n2. '+v[1]+'\n3. Escolhe uma variação de cor ou tamanho adequada à tua experiência. '+v[2]+'\n4. Regista onde ficaste; podes continuar no próximo dia livre.'+shared,opt];
+}
 
 // Sugestões originais da agenda, uma por cada dia do percurso.
 const agendaQuotes=[

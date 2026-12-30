@@ -122,3 +122,4 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 .movementGuide{border:1px solid #bcd3c0;border-left:4px solid #35705d;border-radius:16px;background:#f1f7ed;color:#264b3c;padding:14px 16px;margin:12px 0}
 .movementGuide h3{margin:0 0 7px;font-size:1.04rem;color:#35705d}.movementGuide p{margin:0 0 8px;line-height:1.5}.movementGuide details{font-size:.92rem;margin:4px 0 0}.movementGuide details p{margin:8px 0 0}
 .theme-movement .taskBody{white-space:pre-line;line-height:1.65}
+.linkedCrochet{display:grid;gap:10px}.linkedCrochet .btn{justify-self:start;white-space:normal;text-align:left}

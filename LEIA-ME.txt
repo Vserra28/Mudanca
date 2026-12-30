@@ -1,5 +1,11 @@
-A MINHA MELHOR VERSÃO — 2027 · v15
+A MINHA MELHOR VERSÃO — 2027 · v16
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v16:
+- Croché disponível em todos os dias livres: fins de semana, feriados e folgas/férias escolhidas na Agenda. Programação e backoffice estão disponíveis nos dias classificados como trabalho. As tarefas e estatísticas acompanham a classificação individual.
+- A Oficina de Fios está acessível no dia 1, com um marcador de livro. Aos fins de semana há técnicas e projetos e nos restantes dias livres mini-projetos por mês, com materiais, instruções e contagens de pontos; podes retomar um projeto iniciado.
+- O desafio de Croché e o exercício de concentração por croché usam o mesmo temporizador de 20 minutos, registo de progresso e conclusão sincronizada. Marcar/desmarcar um deles marca/desmarca o outro; contam como dois objetivos de áreas diferentes, mas ganham apenas 10 XP no total. O segundo objetivo de concentração (terminar ou planear o pequeno passo) permanece independente.
+- A agenda apresenta o projeto de croché do dia livre. Mantêm-se o bloqueio de datas, modo de pré-visualização, feriados, movimento e restante conteúdo. Os registos existentes são preservados.
 
 NOVIDADES v15:
 - A Sala de Concentração passa a utilizar o croché nos dias livres, incluindo fins de semana, feriados e dias marcados como Dia livre / feriado / férias na Agenda. Nos dias de trabalho, conserva as atividades habituais.
@@ -80,7 +86,7 @@ COMO UTILIZAR:
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
 CONTEÚDO:
-- 8 áreas; 125 dias úteis com programação/backoffice, 52 dias de fim de semana com croché e 4 feriados em dias úteis com desafios exclusivamente pessoais. As áreas pessoais e intelectuais são diárias.
+- 8 áreas; por omissão, 125 dias de trabalho com programação/backoffice e 56 dias livres com croché (52 de fim de semana e 4 feriados em dias úteis). O tipo de dia personalizado na Agenda ajusta as atividades. As áreas pessoais e intelectuais são diárias.
 - Planos gerados localmente através de bancos de conteúdo, 31 textos originais curtos, questões e temas que se retomam com novas abordagens, exercícios numéricos, 61 sudokus 4×4, 60 minipalavras cruzadas e 60 enigmas de vocabulário.
 - Exercícios de programação em C, Java, JavaScript, PHP, SQL, HTML; 3 níveis com modelos explicados e variação de cenários/dados. Editor de apontamentos, sem compilador ou correção automática de código. Soluções apresentadas com raciocínio, sintaxe, testes esperados e erros comuns.
 - Casos de backoffice fictícios. Adapta às regras da empresa e não insiras informação profissional confidencial.
