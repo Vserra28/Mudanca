@@ -103,7 +103,18 @@ function addDate(k,n){return new Date(utc(k)+n*86400000).toISOString().slice(0,1
 function dayIndex(k){return Math.round((utc(k)-utc(START))/86400000)}
 function weekDay(k){return new Date(utc(k)).getUTCDay()}
 function stage(k){return Number(k.slice(5,7))-1}
-function weekdayNumber(k){let n=0;for(let i=0;i<dayIndex(k);i++)if(![0,6].includes(weekDay(addDate(START,i))))n++;return n}
+const NATIONAL_HOLIDAYS=Object.freeze({
+ '2027-01-01':'Ano Novo',
+ '2027-03-26':'Sexta-feira Santa',
+ '2027-03-28':'Domingo de Páscoa',
+ '2027-04-25':'Dia da Liberdade',
+ '2027-05-01':'Dia do Trabalhador',
+ '2027-05-27':'Corpo de Deus',
+ '2027-06-10':'Dia de Portugal'
+});
+function holidayName(k){return NATIONAL_HOLIDAYS[k]||''}
+function isWorkDay(k){return !holidayName(k)&&![0,6].includes(weekDay(k))}
+function weekdayNumber(k){let n=0;for(let i=0;i<dayIndex(k);i++)if(isWorkDay(addDate(START,i)))n++;return n}
 function dateTasks(k){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(weekDay(k)),r=random(n*971+65),lesson=readings[n%readings.length],topic=esteemPrompts[(n*5+Math.floor(n/16))%esteemPrompts.length],em=emotionPrompts[(n*7+Math.floor(n/12))%emotionPrompts.length];
  const task=(area,id,title,body,more={})=>({area,id,title,body,...more});
  let a=[
@@ -115,13 +126,13 @@ function dateTasks(k){const n=dayIndex(k),m=stage(k),weekend=[0,6].includes(week
  task('memory','logic','Raciocínio sem internet','Resolve antes de consultar a solução.',logic(n,m,r)),
  task('memory','puzzle',n%3===0?'Sudoku 4×4':n%3===1?'Palavras cruzadas':'Enigma de vocabulário',n%3===0?'Completa o sudoku 4×4: cada linha, coluna e bloco 2×2 deve conter os números de 1 a 4 sem repetição.':n%3===1?'Resolve as duas pistas: as palavras encontram-se numa letra em comum.':'Descobre a palavra através da pista.',n%3===0?{sudoku:sudoku(n,m)}:n%3===1?{crossword:crossword(n)}:wordPuzzle(n)),
  task('focus','focus','Concentração · 20 minutos',focusPrompts[(n+m)%focusPrompts.length]+' Trabalha sem usar o telemóvel para outras atividades. Assim que surgir uma distração, regressa à tarefa.',{timer:20,prompt:'Qual a tarefa? O que consegui?' }),
- task('focus','finish','Terminar antes de mudar','Define uma tarefa pequena '+['de organização','de estudo','do teu projeto','de arquivo ou revisão','de escrita','que tens adiado'][n%6]+'. Escreve o resultado esperado, conclui-a e só depois inicia outra.',{prompt:'Tarefa e resultado'}),
+ task('focus','finish','Terminar antes de mudar','Define uma tarefa pequena '+['de organização','de estudo','do teu projeto',isWorkDay(k)?'de arquivo ou revisão':'de organização pessoal ou revisão','de escrita','que tens adiado'][n%6]+'. Escreve o resultado esperado, conclui-a e só depois inicia outra.',{prompt:'Tarefa e resultado'}),
  task('esteem','affirm','Afirmação e mensagem do dia',affirmations[n%affirmations.length]+'\n\n'+motivations[(n*7+m)%motivations.length],{prompt:'Que parte desta afirmação consigo pôr em prática?' }),
  task('esteem','esteem','Desafio: '+topic[0],topic[1],{prompt:'A minha reflexão'}),
  task('esteem','courage','Pequeno ato de confiança',['Expressa uma preferência sem pedir desculpa por tê-la.','Faz uma escolha de roupa ou atividade de acordo com o teu gosto.','Identifica uma coisa que fizeste bem sem a minimizar.','Formula uma opinião num contexto seguro.','Faz um plano agradável para ti, sem depender de convite.','Se receberes uma opinião discordante, lembra-te de que não precisas de concordar.'][n%6],{prompt:'O que aconteceu e como me senti?'}),
  task('emotion','emotion',em[0],em[1],{prompt:'A minha reflexão'}),
  task('emotion','wellbeing','Um momento para mim',['Descansa alguns minutos sem te cobrares produtividade.','Reserva tempo para algo criativo.','Combina um momento de ligação saudável com alguém, se te apetecer.','Faz uma pausa e repara no que te rodeia.','Organiza um pequeno espaço que usas frequentemente.','Escolhe uma atividade agradável que não exija aprovação.'][n%6],{prompt:'O que fiz por mim?'})];
- if(weekend){a.push(task('crochet','crochet',...crochet(k)));}else{a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
+ if(weekend){a.push(task('crochet','crochet',...crochet(k)));}else if(isWorkDay(k)){a.push(task('code','code','Desafio de programação','Resolve o exercício, usa a pista se precisares e consulta a explicação detalhada.',{program:program(k)}));a.push(task('office','office','Simulação de backoffice','Analisa o caso fictício antes de ler a solução.',{office:officeCase(k)}));}
  if(m===0){
    const ch=JAN_BOOK.chapters[n];
    if(ch){

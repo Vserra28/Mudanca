@@ -1,5 +1,11 @@
-A MINHA MELHOR VERSÃO — 2027 · v12
+A MINHA MELHOR VERSÃO — 2027 · v13
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v13:
+- Feriados nacionais do percurso (1/1, 26/3, 28/3, 25/4, 1/5, 27/5 e 10/6) são dias livres, sem trabalho, programação ou backoffice. A leitura, autoestima, memória e outras áreas pessoais continuam disponíveis, sem obrigação de cumprir tudo.
+- A agenda e o calendário identificam o feriado pelo nome. A rotina começa com um horário pessoal flexível, sem pausa de almoço ou deslocações de trabalho. O croché mantém-se ao fim de semana e pode ser um passatempo livre nos feriados.
+- Os feriados nacionais são automáticos. Carnaval e feriados municipais não são assumidos; o tipo de dia pode ser ajustado na agenda. Nas folgas personalizadas, os desafios seguem o calendário de conteúdos e podem ser ignorados.
+- Mantém a pré-visualização temporária da v12, o desbloqueio diário e todos os dados reais.
 
 NOVIDADES v12:
 - Até 31 de dezembro de 2026: pré-visualização de todos os 181 dias, incluindo desafios, agenda, leituras e revisões.
@@ -62,7 +68,7 @@ COMO UTILIZAR:
 6. Os dados da versão anterior, caso acessíveis na mesma origem do navegador ou importados, ficam no arquivo legado e não entram nas novas estatísticas.
 
 CONTEÚDO:
-- 8 áreas; 129 dias úteis com programação/backoffice, 52 dias de fim de semana com croché. As áreas pessoais e intelectuais são diárias.
+- 8 áreas; 125 dias úteis com programação/backoffice, 52 dias de fim de semana com croché e 4 feriados em dias úteis com desafios exclusivamente pessoais. As áreas pessoais e intelectuais são diárias.
 - Planos gerados localmente através de bancos de conteúdo, 31 textos originais curtos, questões e temas que se retomam com novas abordagens, exercícios numéricos, 61 sudokus 4×4, 60 minipalavras cruzadas e 60 enigmas de vocabulário.
 - Exercícios de programação em C, Java, JavaScript, PHP, SQL, HTML; 3 níveis com modelos explicados e variação de cenários/dados. Editor de apontamentos, sem compilador ou correção automática de código. Soluções apresentadas com raciocínio, sintaxe, testes esperados e erros comuns.
 - Casos de backoffice fictícios. Adapta às regras da empresa e não insiras informação profissional confidencial.

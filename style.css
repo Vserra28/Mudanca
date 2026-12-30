@@ -115,3 +115,5 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 /* Temporary launch preview */
 .previewNotice{display:grid;gap:8px;margin:0 0 16px;padding:14px 16px;border:1px solid #d5bd85;border-left:4px solid #b68b43;border-radius:16px;background:linear-gradient(135deg,#fff8e6,#f3ead5);color:#40341e;box-shadow:0 3px 12px #5b49251a}
 .previewNotice b{font-size:1.04rem;color:#524321}.previewNotice p{margin:5px 0 0;font-size:.88rem;line-height:1.5}.previewNotice small{line-height:1.45;color:#65563b;font-size:.76rem}.previewNotice .btn{justify-self:start;white-space:normal;text-align:left}
+/* Feriados nacionais: marcação discreta que preserva o estado de bloqueio. */
+.calendar button.holiday{box-shadow:inset 0 0 0 2px #b58b3b}
