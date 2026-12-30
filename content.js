@@ -1,14 +1,14 @@
 "use strict";
 const START='2027-01-01', END='2027-06-30', DAYS=181;
 const areas=[
-{id:'knowledge',name:'Inteligência e conhecimento',icon:'📚',desc:'Leitura, curiosidade e expressão'},
-{id:'memory',name:'Memória e raciocínio',icon:'🧩',desc:'Memorização, lógica e sudoku'},
-{id:'focus',name:'Concentração e disciplina',icon:'🎯',desc:'Atenção, prioridades e conclusão'},
-{id:'esteem',name:'Autoestima',icon:'♥',desc:'Afirmações, autovalorização e coragem'},
-{id:'emotion',name:'Inteligência emocional',icon:'🌿',desc:'Emoções, limites e autonomia'},
-{id:'code',name:'Programação',icon:'⌘',desc:'C, Java, JS, PHP, SQL e HTML'},
-{id:'office',name:'Backoffice',icon:'▤',desc:'Arquivo, processos, Excel e documentos'},
-{id:'crochet',name:'Croché',icon:'🧶',desc:'Técnicas e projetos de fim de semana'}
+{id:'knowledge',realm:'Biblioteca encantada',name:'Inteligência e conhecimento',icon:'📚',desc:'Leitura, curiosidade e expressão'},
+{id:'memory',realm:'Câmara dos enigmas',name:'Memória e raciocínio',icon:'🧩',desc:'Memorização, lógica e sudoku'},
+{id:'focus',realm:'Sala de concentração',name:'Concentração e disciplina',icon:'🎯',desc:'Atenção, prioridades e conclusão'},
+{id:'esteem',realm:'A magia que existe em mim',name:'Autoestima',icon:'♥',desc:'Afirmações, autovalorização e coragem'},
+{id:'emotion',realm:'Jardim da serenidade',name:'Inteligência emocional',icon:'🌿',desc:'Emoções, limites e autonomia'},
+{id:'code',realm:'Laboratório de código',name:'Programação',icon:'⌘',desc:'C, Java, JS, PHP, SQL e HTML'},
+{id:'office',realm:'Arquivo encantado',name:'Backoffice',icon:'▤',desc:'Arquivo, processos, Excel e documentos'},
+{id:'crochet',realm:'Oficina de fios encantados',name:'Croché',icon:'🧶',desc:'Técnicas e projetos de fim de semana'}
 ];
 const MONTHS=['Reconhecer o meu valor e rever fundamentos','Treinar a mente e criar rotinas','Construir confiança e resolver problemas','Praticar autonomia e aprofundar competências','Ganhar confiança e melhorar processos','Consolidar e criar um projeto final'];
 const affirmations=[

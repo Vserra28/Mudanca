@@ -1,7 +1,12 @@
-A MINHA MELHOR VERSÃO — 2027 · v8
+A MINHA MELHOR VERSÃO — 2027 · v9
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
 
-NOVIDADES v8:
+NOVIDADES v9:
+- Visual original de biblioteca encantada: verde profundo, dourado, pergaminhos, ilustração original de biblioteca, ícone de livro e estrela e salas temáticas. Os nomes funcionais das áreas mantêm-se.
+- 13 níveis, 9 conquistas e 10 XP por desafio concluído (sem duplicar o desafio de programação ao mudar de linguagem). Os XP são calculados a partir dos registos reais, sem alteração da estrutura de dados, e não medem autoestima ou valor pessoal. Um desafio desmarcado deixa de contar; não há penalização por dias em pausa.
+- Frase de abertura original para a agenda de 1 de janeiro, além das frases e leituras já existentes. Mantém o bloqueio de dias futuros, a preparação da agenda e a navegação da v8.
+
+NOVIDADES v8 (mantidas):
 - Atualizar/recarregar mantém a secção, o dia selecionado, a área de desafios, a língua de programação e a posição no ecrã, quando o navegador suporta a persistência da sessão.
 - A navegação tem histórico interno: seta Voltar, botão de retrocesso do navegador e gesto horizontal no conteúdo da APP. Puxar para baixo no topo recarrega a mesma página. Os gestos sobre campos de texto/controlos não são intercetados.
 - A APP procura ficar na primeira página quando já não existe histórico. Os gestos reservados ao sistema Android ou ao navegador não podem ser garantidamente intercetados por uma aplicação web; a seta interna é a alternativa.
