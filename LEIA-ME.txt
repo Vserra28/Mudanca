@@ -1,5 +1,12 @@
-A MINHA MELHOR VERSÃO — 2027 · v18
+A MINHA MELHOR VERSÃO — 2027 · v19
 Percurso: 01/01/2027 a 30/06/2027 (181 dias de calendário).
+
+NOVIDADES v19:
+- Agenda: uma fotografia por dia, tirada com a câmara (se o dispositivo/navegador o permitir) ou selecionada na galeria. A fotografia enviada para 1 de janeiro está integrada no ficheiro.
+- Pré-visualização, ampliação, substituição e remoção. Evolução: arquivo de fotografias por data e indicador no calendário. Mantém-se o desbloqueio diário.
+- Fotografias guardadas localmente (IndexedDB; alternativa em localStorage se necessário). As imagens grandes são reduzidas. Não existe sincronização automática nem envio de imagens.
+- A exportação JSON inclui as fotografias; a importação de uma cópia antiga sem fotografias mantém as existentes. Antes de atualizar, exporta a cópia da versão anterior e importa-a se necessário, pois o armazenamento depende do endereço/origem do navegador.
+- Ficheiros pessoais: a fotografia inicial e as sugestões do ponto de partida estão incorporadas no HTML e no ZIP. Remover a fotografia na aplicação não a retira do código de origem; não publiques estes ficheiros em alojamento público.
 
 NOVIDADES v18:
 - Jardim do Movimento ampliado com 25 movimentos de cardio de baixo impacto, resistência muscular, fortalecimento/tonificação, equilíbrio, postura e recuperação. Todos os dias têm uma sessão estruturada de 3 ou 4 movimentos, com instruções, repetições ou segundos, pausas, rondas sugeridas e alternativas sentadas ou sem carga nas mãos.

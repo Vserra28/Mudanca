@@ -147,3 +147,33 @@ nav{background:#15372eec;border-color:#a88c51;box-shadow:0 -6px 25px #26392237;b
 .exerciseHeading{display:flex;align-items:flex-start;gap:9px}.exerciseHeading input{flex-shrink:0;margin-top:3px;width:21px;height:21px;accent-color:#35705d}.exerciseHeading small{display:block;color:#567260;font-size:.73rem;font-weight:650;line-height:1.3}.exerciseHeading h4{margin:5px 0;font-size:1rem;color:#30543d}
 .exerciseDose{display:inline-block;margin:7px 0;padding:5px 9px;background:#e6f0e2;border-radius:7px;color:#30543d;font-weight:650;font-size:.86rem}
 .exerciseTile p{margin:4px 0 0;line-height:1.55;font-size:.96rem}
+
+/* V19 · Fotografias da agenda física */
+.agendaPhotoCard,.photoArchive{border:1px solid #d5c6a4;background:linear-gradient(145deg,#fffdf5,#f4f4e7)}
+.photoHeader{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.photoHeader>span{display:grid;place-items:center;flex:none;width:52px;height:52px;background:#e6ead9;border:1px solid #c8d6b7;border-radius:16px;font-size:26px}
+.photoHeader h3{margin:0;color:#285d48;font-size:1.13rem}
+.photoHeader p{margin:3px 0 0;font-size:.88rem}
+.agendaPhotoPreview{display:flex;flex-direction:column;align-items:center;width:100%;padding:0;gap:0;overflow:hidden;border:1px solid #d7cdac;border-radius:16px;background:#e9e9dc;color:#275340;box-shadow:0 6px 16px #29483312}
+.agendaPhotoPreview img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#e9e9dc}
+.agendaPhotoPreview span{padding:10px 12px;width:100%;background:#faf9ef;font-size:.9rem;font-weight:650}
+.photoEmpty{border:1px dashed #c3cdb3;border-radius:15px;text-align:center;padding:22px 14px;background:#f8f9ef;color:#46664d}
+.photoEmpty span{font-size:30px}
+.photoEmpty p{margin:7px 0 0;font-size:.94rem}
+.photoControls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.photoInput{position:relative;display:flex;justify-content:center;align-items:center;flex:1 1 155px;text-align:center;min-height:45px;cursor:pointer;overflow:hidden}
+.photoInput input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photoInput:focus-within{outline:2px solid #376b52;outline-offset:2px}
+.photoInput:has(input:disabled){opacity:.5;pointer-events:none}
+.photoPrivacy{font-size:.84rem;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.photoArchiveDates{display:flex;flex-wrap:wrap;gap:8px}
+.calendar button.hasPhoto{position:relative;padding-bottom:15px}
+.calendar button.hasPhoto::after{content:'📷';font-size:10px;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);line-height:1}
+#agendaPhotoViewer{padding:14px;border:1px solid #c9b482;border-radius:18px;background:#fbf9ed;color:#173c30;width:min(96vw,760px);max-width:96vw;max-height:94dvh;overflow:auto;box-shadow:0 20px 70px #0005}
+#agendaPhotoViewer::backdrop{background:#102e27d9}
+#agendaPhotoViewer .photoViewerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#agendaPhotoViewer h3,#agendaPhotoCaption{margin:0}
+#agendaPhotoCaption{font-size:.86rem;color:#54715b}
+.photoViewerImage{background:#e2e4d7;border-radius:12px;overflow:auto}
+#agendaPhotoLarge{display:block;width:100%;height:auto;max-height:78dvh;object-fit:contain}
+#agendaPhotoViewer.photoViewerFallback{position:fixed;inset:3vh 2vw;z-index:1000}
